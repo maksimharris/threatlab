@@ -1,0 +1,144 @@
+{
+  "version": "1.0.0",
+  "input_sha256": {
+    "system.json": "c20a0e3756c5476d55f1564c9bdb21860ff0f6341b84c9c3c49e91fc714bc158",
+    "actors.json": "ecfcc588ffc07f6bca087ce1faa47c4a60d5ba69d5621a7c6c1fae751c6207dc",
+    "evidence.json": "50a2f628ed03187cc17b7afdb104c2eb0f29b4be37f8d4e15610338ff0aef81f",
+    "scenarios.json": "13ff388539fd46c71942d7766fe06bb77fe12343a603a7c21ac2d45fdcad9678",
+    "controls.json": "0fef3a003361fffa4ccdce035eff46e8e7f556f81bfe73bec5cf98a0f215858b",
+    "sources.json": "18cd91e0a94e05ff7df5ac04350df5a391f4f505edabae488f418093e1834228"
+  },
+  "scenario_id": "S06",
+  "before": {
+    "status": "unknown",
+    "trace": [
+      {
+        "step_id": "T01",
+        "action": "Получить доступный извне архив",
+        "status": "unknown",
+        "reason": "Неизвестные условия: ['E12']; возможные права: []; предшествующий путь: confirmed.",
+        "conditions": [
+          {
+            "id": "E11",
+            "value": true,
+            "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+            "checked_at": "2026-12-08",
+            "scope": "Орбита 1.0.0; Резервная копия создана",
+            "owner": "Администратор резервирования",
+            "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+            "due_date": "2026-12-15",
+            "criterion": "Протокол с областью, датой и однозначным true/false",
+            "meaning": "Резервная копия создана"
+          },
+          {
+            "id": "E12",
+            "value": null,
+            "basis": "Учебный вопрос: проверка не выполнена; значение не предполагается.",
+            "checked_at": "2026-12-08",
+            "scope": "Орбита 1.0.0; Архив копии доступен постороннему",
+            "owner": "Администратор резервирования",
+            "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+            "due_date": "2026-12-15",
+            "criterion": "Протокол с областью, датой и однозначным true/false",
+            "meaning": "Архив копии доступен постороннему"
+          }
+        ],
+        "requires": [
+          "public_network"
+        ],
+        "guaranteed_before": [
+          "public_network",
+          "send_message"
+        ],
+        "possible_before": [
+          "public_network",
+          "send_message"
+        ],
+        "guaranteed_after": [
+          "public_network",
+          "send_message"
+        ],
+        "possible_after": [
+          "archive_read",
+          "public_network",
+          "send_message"
+        ]
+      }
+    ],
+    "guaranteed_capabilities": [
+      "public_network",
+      "send_message"
+    ],
+    "possible_capabilities": [
+      "archive_read",
+      "public_network",
+      "send_message"
+    ]
+  },
+  "after": {
+    "status": "unknown",
+    "trace": [
+      {
+        "step_id": "T01",
+        "action": "Получить доступный извне архив",
+        "status": "unknown",
+        "reason": "Неизвестные условия: ['E12']; возможные права: []; предшествующий путь: confirmed.",
+        "conditions": [
+          {
+            "id": "E11",
+            "value": true,
+            "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+            "checked_at": "2026-12-08",
+            "scope": "Орбита 1.0.0; Резервная копия создана",
+            "owner": "Администратор резервирования",
+            "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+            "due_date": "2026-12-15",
+            "criterion": "Протокол с областью, датой и однозначным true/false",
+            "meaning": "Резервная копия создана"
+          },
+          {
+            "id": "E12",
+            "value": null,
+            "basis": "Учебный вопрос: проверка не выполнена; значение не предполагается.",
+            "checked_at": "2026-12-08",
+            "scope": "Орбита 1.0.0; Архив копии доступен постороннему",
+            "owner": "Администратор резервирования",
+            "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+            "due_date": "2026-12-15",
+            "criterion": "Протокол с областью, датой и однозначным true/false",
+            "meaning": "Архив копии доступен постороннему"
+          }
+        ],
+        "requires": [
+          "public_network"
+        ],
+        "guaranteed_before": [
+          "public_network",
+          "send_message"
+        ],
+        "possible_before": [
+          "public_network",
+          "send_message"
+        ],
+        "guaranteed_after": [
+          "public_network",
+          "send_message"
+        ],
+        "possible_after": [
+          "archive_read",
+          "public_network",
+          "send_message"
+        ]
+      }
+    ],
+    "guaranteed_capabilities": [
+      "public_network",
+      "send_message"
+    ],
+    "possible_capabilities": [
+      "archive_read",
+      "public_network",
+      "send_message"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "control_id": "C01",
+    "case": "Чужая запись отклонена",
+    "expected": 403,
+    "actual": 403,
+    "passed": true
+  },
+  {
+    "control_id": "C01",
+    "case": "Собственная запись доступна",
+    "expected": 200,
+    "actual": 200,
+    "passed": true
+  },
+  {
+    "control_id": "C02",
+    "case": "Отозванная поддержка отклонена",
+    "expected": 403,
+    "actual": 403,
+    "passed": true
+  },
+  {
+    "control_id": "C02",
+    "case": "Действующая поддержка доступна",
+    "expected": 200,
+    "actual": 200,
+    "passed": true
+  },
+  {
+    "control_id": "C03",
+    "case": "Опасное обслуживание без отката отклонено",
+    "expected": 409,
+    "actual": 409,
+    "passed": true
+  },
+  {
+    "control_id": "C03",
+    "case": "Обслуживание с откатом доступно",
+    "expected": 200,
+    "actual": 200,
+    "passed": true
+  },
+  {
+    "control_id": "C04",
+    "case": "Журнал не блокирует изменение",
+    "expected": 5,
+    "actual": 5,
+    "passed": true
+  },
+  {
+    "control_id": "C04",
+    "case": "Событие изменения сохранено",
+    "expected": [
+      {
+        "action": "change_grade",
+        "value": 5
+      }
+    ],
+    "actual": [
+      {
+        "action": "change_grade",
+        "value": 5
+      }
+    ],
+    "passed": true
+  }
+]

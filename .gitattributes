@@ -1,0 +1,2 @@
+# Preserve exact bytes: exported SHA-256 values depend on input line endings.
+* -text

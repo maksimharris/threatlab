@@ -1,0 +1,583 @@
+{
+  "defects": [
+    {
+      "defect": "unknown_asset",
+      "before": [
+        {
+          "file": "scenarios.json",
+          "object_id": "S01",
+          "field": "asset_id",
+          "code": "reference",
+          "message": "Ссылка не разрешается: 'MISSING'"
+        }
+      ],
+      "after": [],
+      "corrected_statuses": {
+        "S05": {
+          "before": "confirmed",
+          "after": "confirmed"
+        },
+        "S01": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S06": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S02": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S03": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S04": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S07": {
+          "before": "blocked",
+          "after": "blocked"
+        },
+        "S08": {
+          "before": "blocked",
+          "after": "blocked"
+        }
+      }
+    },
+    {
+      "defect": "empty_protocol",
+      "before": [
+        {
+          "file": "controls.json",
+          "object_id": "C01",
+          "field": "evidence",
+          "code": "protocol",
+          "message": "У verified-меры отсутствует протокол"
+        }
+      ],
+      "after": [],
+      "corrected_statuses": {
+        "S05": {
+          "before": "confirmed",
+          "after": "confirmed"
+        },
+        "S01": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S06": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S02": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S03": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S04": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S07": {
+          "before": "blocked",
+          "after": "blocked"
+        },
+        "S08": {
+          "before": "blocked",
+          "after": "blocked"
+        }
+      }
+    },
+    {
+      "defect": "string_false",
+      "before": [
+        {
+          "file": "evidence.json",
+          "object_id": "E01",
+          "field": "value",
+          "code": "type",
+          "message": "Допустимы только true, false, null; 0/1 запрещены"
+        }
+      ],
+      "after": [],
+      "corrected_statuses": {
+        "S05": {
+          "before": "confirmed",
+          "after": "confirmed"
+        },
+        "S01": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S06": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S02": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S03": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S04": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S07": {
+          "before": "blocked",
+          "after": "blocked"
+        },
+        "S08": {
+          "before": "blocked",
+          "after": "blocked"
+        }
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "id": "EXP01",
+      "changed_field": "evidence.E02.value",
+      "original": null,
+      "changed": true,
+      "baseline": {
+        "S05": {
+          "before": "confirmed",
+          "after": "confirmed"
+        },
+        "S01": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S06": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S02": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S03": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S04": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S07": {
+          "before": "blocked",
+          "after": "blocked"
+        },
+        "S08": {
+          "before": "blocked",
+          "after": "blocked"
+        }
+      },
+      "result": {
+        "S05": {
+          "before": "confirmed",
+          "after": "confirmed"
+        },
+        "S01": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S06": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S02": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S03": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S04": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S07": {
+          "before": "blocked",
+          "after": "blocked"
+        },
+        "S08": {
+          "before": "blocked",
+          "after": "blocked"
+        }
+      },
+      "explanation": "Пароль получен, но E03 неизвестно: вход остаётся unknown; пароль не равен сессии.",
+      "checksums_note": "Сравнение в памяти; SHA-256 исходных файлов относится только к baseline"
+    },
+    {
+      "id": "EXP02",
+      "changed_field": "evidence.E05.value",
+      "original": true,
+      "changed": false,
+      "baseline": {
+        "S05": {
+          "before": "confirmed",
+          "after": "confirmed"
+        },
+        "S01": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S06": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S02": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S03": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S04": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S07": {
+          "before": "blocked",
+          "after": "blocked"
+        },
+        "S08": {
+          "before": "blocked",
+          "after": "blocked"
+        }
+      },
+      "result": {
+        "S05": {
+          "before": "confirmed",
+          "after": "confirmed"
+        },
+        "S01": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S06": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S02": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S03": {
+          "before": "blocked",
+          "after": "blocked"
+        },
+        "S04": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S07": {
+          "before": "blocked",
+          "after": "blocked"
+        },
+        "S08": {
+          "before": "blocked",
+          "after": "blocked"
+        }
+      },
+      "explanation": "После отзыва записи S03 blocked уже до новых мер; прочие условия неизменны.",
+      "checksums_note": "Сравнение в памяти; SHA-256 исходных файлов относится только к baseline"
+    },
+    {
+      "id": "EXP03",
+      "changed_field": "evidence.E15.value",
+      "original": false,
+      "changed": null,
+      "baseline": {
+        "S05": {
+          "before": "confirmed",
+          "after": "confirmed"
+        },
+        "S01": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S06": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S02": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S03": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S04": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S07": {
+          "before": "blocked",
+          "after": "blocked"
+        },
+        "S08": {
+          "before": "blocked",
+          "after": "blocked"
+        }
+      },
+      "result": {
+        "S05": {
+          "before": "confirmed",
+          "after": "confirmed"
+        },
+        "S01": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S06": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S08": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S02": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S03": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S04": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S07": {
+          "before": "blocked",
+          "after": "blocked"
+        }
+      },
+      "explanation": "Основной API исправлен C01; мобильный путь теперь unknown и не наследует C01.",
+      "checksums_note": "Сравнение в памяти; SHA-256 исходных файлов относится только к baseline"
+    },
+    {
+      "id": "EXP04",
+      "changed_field": "evidence.E13.value",
+      "original": null,
+      "changed": true,
+      "baseline": {
+        "S05": {
+          "before": "confirmed",
+          "after": "confirmed"
+        },
+        "S01": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S06": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S02": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S03": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S04": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S07": {
+          "before": "blocked",
+          "after": "blocked"
+        },
+        "S08": {
+          "before": "blocked",
+          "after": "blocked"
+        }
+      },
+      "result": {
+        "S05": {
+          "before": "confirmed",
+          "after": "confirmed"
+        },
+        "S01": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S06": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "S02": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S03": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S04": {
+          "before": "confirmed",
+          "after": "blocked"
+        },
+        "S07": {
+          "before": "blocked",
+          "after": "blocked"
+        },
+        "S08": {
+          "before": "blocked",
+          "after": "blocked"
+        }
+      },
+      "explanation": "В исходном варианте копия есть, но время восстановления неизвестно. Меняется только E13: успешное измерение срока не предотвращает ошибку S04 и не отменяет возможное раскрытие S06. До измерения нужна проверка владельцем резервирования.",
+      "checksums_note": "Сравнение в памяти; SHA-256 исходных файлов относится только к baseline"
+    }
+  ],
+  "defence_demo": {
+    "changes": [
+      "E04.value=null",
+      "C01.state=planned"
+    ],
+    "statuses": {
+      "S05": {
+        "before": "confirmed",
+        "after": "confirmed"
+      },
+      "S01": {
+        "before": "unknown",
+        "after": "unknown"
+      },
+      "S02": {
+        "before": "unknown",
+        "after": "unknown"
+      },
+      "S06": {
+        "before": "unknown",
+        "after": "unknown"
+      },
+      "S03": {
+        "before": "confirmed",
+        "after": "blocked"
+      },
+      "S04": {
+        "before": "confirmed",
+        "after": "blocked"
+      },
+      "S07": {
+        "before": "blocked",
+        "after": "blocked"
+      },
+      "S08": {
+        "before": "blocked",
+        "after": "blocked"
+      }
+    },
+    "questions": [
+      {
+        "condition_id": "E02",
+        "scenarios": [
+          "S01"
+        ],
+        "owner": "Администратор IAM",
+        "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+        "due_date": "2026-12-15",
+        "criterion": "Протокол с областью, датой и однозначным true/false",
+        "state": "not_performed",
+        "scope": "Орбита 1.0.0; Пароль получен после обмана пользователя"
+      },
+      {
+        "condition_id": "E03",
+        "scenarios": [
+          "S01"
+        ],
+        "owner": "Администратор IAM",
+        "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+        "due_date": "2026-12-15",
+        "criterion": "Протокол с областью, датой и однозначным true/false",
+        "state": "not_performed",
+        "scope": "Орбита 1.0.0; Дополнительный фактор пройден или отсутствует"
+      },
+      {
+        "condition_id": "E04",
+        "scenarios": [
+          "S02"
+        ],
+        "owner": "Владелец API",
+        "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+        "due_date": "2026-12-15",
+        "criterion": "Протокол с областью, датой и однозначным true/false",
+        "state": "not_performed",
+        "scope": "Орбита 1.0.0; Основной API не проверяет владельца записи"
+      },
+      {
+        "condition_id": "E12",
+        "scenarios": [
+          "S06"
+        ],
+        "owner": "Администратор резервирования",
+        "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+        "due_date": "2026-12-15",
+        "criterion": "Протокол с областью, датой и однозначным true/false",
+        "state": "not_performed",
+        "scope": "Орбита 1.0.0; Архив копии доступен постороннему"
+      },
+      {
+        "condition_id": "E13",
+        "scenarios": [
+          "S03",
+          "S04",
+          "S07"
+        ],
+        "owner": "Администратор резервирования",
+        "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+        "due_date": "2026-12-15",
+        "criterion": "Протокол с областью, датой и однозначным true/false",
+        "state": "not_performed",
+        "scope": "Орбита 1.0.0; Восстановление укладывается в допустимый простой"
+      }
+    ],
+    "restored_identical": true
+  },
+  "four_controls_comparison": [
+    {
+      "control": "без мер",
+      "status": "confirmed",
+      "note": "Для detect/recover факт раскрытия сохраняется; обнаружение и восстановление не предотвращают чтение."
+    },
+    {
+      "control": "журналирование",
+      "status": "confirmed",
+      "note": "Для detect/recover факт раскрытия сохраняется; обнаружение и восстановление не предотвращают чтение."
+    },
+    {
+      "control": "проверка владельца",
+      "status": "blocked",
+      "note": "Для detect/recover факт раскрытия сохраняется; обнаружение и восстановление не предотвращают чтение."
+    },
+    {
+      "control": "копия",
+      "status": "confirmed",
+      "note": "Для detect/recover факт раскрытия сохраняется; обнаружение и восстановление не предотвращают чтение."
+    }
+  ],
+  "copy_recovery_case": {
+    "copy_exists": true,
+    "restoration_within_deadline": null,
+    "conclusion": "Копия E11 есть, но срок E13 не проверен. Для S04 это не доказательство предотвращения; измерение назначено владельцу в remediation_plan.json."
+  }
+}

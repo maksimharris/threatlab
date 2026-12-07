@@ -1,0 +1,1726 @@
+{
+  "version": "1.0.0",
+  "system_id": "ORB-PORTAL",
+  "input_sha256": {
+    "system.json": "c20a0e3756c5476d55f1564c9bdb21860ff0f6341b84c9c3c49e91fc714bc158",
+    "actors.json": "ecfcc588ffc07f6bca087ce1faa47c4a60d5ba69d5621a7c6c1fae751c6207dc",
+    "evidence.json": "50a2f628ed03187cc17b7afdb104c2eb0f29b4be37f8d4e15610338ff0aef81f",
+    "scenarios.json": "13ff388539fd46c71942d7766fe06bb77fe12343a603a7c21ac2d45fdcad9678",
+    "controls.json": "0fef3a003361fffa4ccdce035eff46e8e7f556f81bfe73bec5cf98a0f215858b",
+    "sources.json": "18cd91e0a94e05ff7df5ac04350df5a391f4f505edabae488f418093e1834228"
+  },
+  "status_semantics": "Учебные статусы пути, не официальная актуальность и не вероятность",
+  "summary": {
+    "before": {
+      "confirmed": 4,
+      "unknown": 2,
+      "blocked": 2
+    },
+    "after": {
+      "confirmed": 1,
+      "unknown": 2,
+      "blocked": 5
+    }
+  },
+  "cards": [
+    {
+      "scenario": {
+        "id": "S05",
+        "name": "Подмена оценки после закрытия ведомости",
+        "asset_id": "A03",
+        "actor_id": "P03",
+        "source_type": "human",
+        "steps": [
+          {
+            "id": "T01",
+            "action": "Изменить оценку своего курса без согласования",
+            "requires": [
+              "teacher_session"
+            ],
+            "conditions": [
+              "E07",
+              "E08"
+            ],
+            "grants": [
+              "changed_grade"
+            ]
+          }
+        ],
+        "property": "I",
+        "consequence": "Ошибочные результаты аттестации",
+        "impact": "high",
+        "owner": "Учебный отдел",
+        "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+        "due_date": "2026-12-15"
+      },
+      "actor": {
+        "id": "P03",
+        "role": "Преподаватель",
+        "position": "Кабинет своего курса",
+        "intent": "Возможное злоупотребление служебным доступом",
+        "capabilities": [
+          "teacher_session"
+        ],
+        "knowledge": [
+          "Порядок закрытия ведомости"
+        ],
+        "resources": [
+          "Учётная запись преподавателя"
+        ],
+        "limitations": [
+          "Только свой курс, нет администрирования"
+        ],
+        "evidence_ids": [
+          "E07"
+        ]
+      },
+      "before": {
+        "status": "confirmed",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Изменить оценку своего курса без согласования",
+            "status": "confirmed",
+            "reason": "Все обязательные условия и возможности подтверждены в учебном наборе.",
+            "conditions": [
+              {
+                "id": "E07",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Преподаватель имеет право изменять оценки своего курса",
+                "owner": "Учебный отдел",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Преподаватель имеет право изменять оценки своего курса"
+              },
+              {
+                "id": "E08",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Нет второго согласования изменения оценки после закрытия ведомости",
+                "owner": "Учебный отдел",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Нет второго согласования изменения оценки после закрытия ведомости"
+              }
+            ],
+            "requires": [
+              "teacher_session"
+            ],
+            "guaranteed_before": [
+              "teacher_session"
+            ],
+            "possible_before": [
+              "teacher_session"
+            ],
+            "guaranteed_after": [
+              "changed_grade",
+              "teacher_session"
+            ],
+            "possible_after": [
+              "changed_grade",
+              "teacher_session"
+            ]
+          }
+        ],
+        "guaranteed_capabilities": [
+          "changed_grade",
+          "teacher_session"
+        ],
+        "possible_capabilities": [
+          "changed_grade",
+          "teacher_session"
+        ]
+      },
+      "after": {
+        "status": "confirmed",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Изменить оценку своего курса без согласования",
+            "status": "confirmed",
+            "reason": "Все обязательные условия и возможности подтверждены в учебном наборе.",
+            "conditions": [
+              {
+                "id": "E07",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Преподаватель имеет право изменять оценки своего курса",
+                "owner": "Учебный отдел",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Преподаватель имеет право изменять оценки своего курса"
+              },
+              {
+                "id": "E08",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Нет второго согласования изменения оценки после закрытия ведомости",
+                "owner": "Учебный отдел",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Нет второго согласования изменения оценки после закрытия ведомости"
+              }
+            ],
+            "requires": [
+              "teacher_session"
+            ],
+            "guaranteed_before": [
+              "teacher_session"
+            ],
+            "possible_before": [
+              "teacher_session"
+            ],
+            "guaranteed_after": [
+              "changed_grade",
+              "teacher_session"
+            ],
+            "possible_after": [
+              "changed_grade",
+              "teacher_session"
+            ]
+          }
+        ],
+        "guaranteed_capabilities": [
+          "changed_grade",
+          "teacher_session"
+        ],
+        "possible_capabilities": [
+          "changed_grade",
+          "teacher_session"
+        ]
+      },
+      "effects": [
+        {
+          "id": "C04",
+          "name": "Журнал изменения оценок",
+          "function": "detect",
+          "scenario_id": "S05",
+          "step_id": "T01",
+          "condition_id": "E08",
+          "new_value": false,
+          "state": "verified",
+          "owner": "Учебный отдел",
+          "test": "Изменение записано в журнал",
+          "evidence": "Учебный протокол: операция сохранена вместе с событием аудита; блокировки нет; programs/control_checks.py.",
+          "applied": true,
+          "blocks": false
+        },
+        {
+          "id": "C05",
+          "name": "Второе согласование ведомости",
+          "function": "prevent",
+          "scenario_id": "S05",
+          "step_id": "T01",
+          "condition_id": "E08",
+          "new_value": false,
+          "state": "planned",
+          "owner": "Учебный отдел",
+          "test": "Изменение закрытой ведомости без согласования отклоняется",
+          "evidence": "",
+          "applied": false,
+          "blocks": false
+        }
+      ],
+      "residual_consequence": "Ошибочные результаты аттестации",
+      "residual_limitations": "Путь остаётся подтверждённым; требуется предотвращающая мера.",
+      "priority": "срочные меры",
+      "action": "Реализовать и проверить предотвращение",
+      "due_date": "2026-12-15"
+    },
+    {
+      "scenario": {
+        "id": "S01",
+        "name": "Обман пользователя и отдельная проверка входа",
+        "asset_id": "A01",
+        "actor_id": "P01",
+        "source_type": "human",
+        "steps": [
+          {
+            "id": "T01",
+            "action": "Получить пароль через обман",
+            "requires": [
+              "send_message"
+            ],
+            "conditions": [
+              "E02"
+            ],
+            "grants": [
+              "password"
+            ]
+          },
+          {
+            "id": "T02",
+            "action": "Войти с учётом второго фактора",
+            "requires": [
+              "password",
+              "public_network"
+            ],
+            "conditions": [
+              "E01",
+              "E03"
+            ],
+            "grants": [
+              "student_session"
+            ]
+          }
+        ],
+        "property": "C",
+        "consequence": "Захват кабинета и действия от имени студента",
+        "impact": "high",
+        "owner": "Администратор IAM",
+        "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+        "due_date": "2026-12-15"
+      },
+      "actor": {
+        "id": "P01",
+        "role": "Внешний участник",
+        "position": "Вне контура, без аккаунта",
+        "intent": "Предполагаемое злоупотребление",
+        "capabilities": [
+          "send_message",
+          "public_network"
+        ],
+        "knowledge": [
+          "Публичные адреса входа"
+        ],
+        "resources": [
+          "Браузер и тестовое письмо"
+        ],
+        "limitations": [
+          "Нет сессии и доступа к БД"
+        ],
+        "evidence_ids": [
+          "E01",
+          "E02",
+          "E03"
+        ]
+      },
+      "before": {
+        "status": "unknown",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Получить пароль через обман",
+            "status": "unknown",
+            "reason": "Неизвестные условия: ['E02']; возможные права: []; предшествующий путь: confirmed.",
+            "conditions": [
+              {
+                "id": "E02",
+                "value": null,
+                "basis": "Учебный вопрос: проверка не выполнена; значение не предполагается.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Пароль получен после обмана пользователя",
+                "owner": "Администратор IAM",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Пароль получен после обмана пользователя"
+              }
+            ],
+            "requires": [
+              "send_message"
+            ],
+            "guaranteed_before": [
+              "public_network",
+              "send_message"
+            ],
+            "possible_before": [
+              "public_network",
+              "send_message"
+            ],
+            "guaranteed_after": [
+              "public_network",
+              "send_message"
+            ],
+            "possible_after": [
+              "password",
+              "public_network",
+              "send_message"
+            ]
+          },
+          {
+            "step_id": "T02",
+            "action": "Войти с учётом второго фактора",
+            "status": "unknown",
+            "reason": "Неизвестные условия: ['E03']; возможные права: ['password']; предшествующий путь: unknown.",
+            "conditions": [
+              {
+                "id": "E01",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Публичный API достижим в макете",
+                "owner": "Владелец API",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Публичный API достижим в макете"
+              },
+              {
+                "id": "E03",
+                "value": null,
+                "basis": "Учебный вопрос: проверка не выполнена; значение не предполагается.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Дополнительный фактор пройден или отсутствует",
+                "owner": "Администратор IAM",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Дополнительный фактор пройден или отсутствует"
+              }
+            ],
+            "requires": [
+              "password",
+              "public_network"
+            ],
+            "guaranteed_before": [
+              "public_network",
+              "send_message"
+            ],
+            "possible_before": [
+              "password",
+              "public_network",
+              "send_message"
+            ],
+            "guaranteed_after": [
+              "public_network",
+              "send_message"
+            ],
+            "possible_after": [
+              "password",
+              "public_network",
+              "send_message",
+              "student_session"
+            ]
+          }
+        ],
+        "guaranteed_capabilities": [
+          "public_network",
+          "send_message"
+        ],
+        "possible_capabilities": [
+          "password",
+          "public_network",
+          "send_message",
+          "student_session"
+        ]
+      },
+      "after": {
+        "status": "unknown",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Получить пароль через обман",
+            "status": "unknown",
+            "reason": "Неизвестные условия: ['E02']; возможные права: []; предшествующий путь: confirmed.",
+            "conditions": [
+              {
+                "id": "E02",
+                "value": null,
+                "basis": "Учебный вопрос: проверка не выполнена; значение не предполагается.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Пароль получен после обмана пользователя",
+                "owner": "Администратор IAM",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Пароль получен после обмана пользователя"
+              }
+            ],
+            "requires": [
+              "send_message"
+            ],
+            "guaranteed_before": [
+              "public_network",
+              "send_message"
+            ],
+            "possible_before": [
+              "public_network",
+              "send_message"
+            ],
+            "guaranteed_after": [
+              "public_network",
+              "send_message"
+            ],
+            "possible_after": [
+              "password",
+              "public_network",
+              "send_message"
+            ]
+          },
+          {
+            "step_id": "T02",
+            "action": "Войти с учётом второго фактора",
+            "status": "unknown",
+            "reason": "Неизвестные условия: ['E03']; возможные права: ['password']; предшествующий путь: unknown.",
+            "conditions": [
+              {
+                "id": "E01",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Публичный API достижим в макете",
+                "owner": "Владелец API",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Публичный API достижим в макете"
+              },
+              {
+                "id": "E03",
+                "value": null,
+                "basis": "Учебный вопрос: проверка не выполнена; значение не предполагается.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Дополнительный фактор пройден или отсутствует",
+                "owner": "Администратор IAM",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Дополнительный фактор пройден или отсутствует"
+              }
+            ],
+            "requires": [
+              "password",
+              "public_network"
+            ],
+            "guaranteed_before": [
+              "public_network",
+              "send_message"
+            ],
+            "possible_before": [
+              "password",
+              "public_network",
+              "send_message"
+            ],
+            "guaranteed_after": [
+              "public_network",
+              "send_message"
+            ],
+            "possible_after": [
+              "password",
+              "public_network",
+              "send_message",
+              "student_session"
+            ]
+          }
+        ],
+        "guaranteed_capabilities": [
+          "public_network",
+          "send_message"
+        ],
+        "possible_capabilities": [
+          "password",
+          "public_network",
+          "send_message",
+          "student_session"
+        ]
+      },
+      "effects": [
+        {
+          "id": "C07",
+          "name": "MFA для сессии входа",
+          "function": "prevent",
+          "scenario_id": "S01",
+          "step_id": "T02",
+          "condition_id": "E03",
+          "new_value": false,
+          "state": "planned",
+          "owner": "Администратор IAM",
+          "test": "Вход с одним паролем отклонён; разрешён с фактором",
+          "evidence": "",
+          "applied": false,
+          "blocks": false
+        }
+      ],
+      "residual_consequence": "Захват кабинета и действия от имени студента",
+      "residual_limitations": "Требуются новые свидетельства; неизвестность не означает безопасность.",
+      "priority": "срочная проверка",
+      "action": "Проверить неизвестные условия",
+      "due_date": "2026-12-15"
+    },
+    {
+      "scenario": {
+        "id": "S06",
+        "name": "Раскрытие резервной копии",
+        "asset_id": "A05",
+        "actor_id": "P01",
+        "source_type": "human",
+        "steps": [
+          {
+            "id": "T01",
+            "action": "Получить доступный извне архив",
+            "requires": [
+              "public_network"
+            ],
+            "conditions": [
+              "E11",
+              "E12"
+            ],
+            "grants": [
+              "archive_read"
+            ]
+          }
+        ],
+        "property": "C",
+        "consequence": "Утечка архива либо невозможность восстановления",
+        "impact": "high",
+        "owner": "Администратор резервирования",
+        "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+        "due_date": "2026-12-15"
+      },
+      "actor": {
+        "id": "P01",
+        "role": "Внешний участник",
+        "position": "Вне контура, без аккаунта",
+        "intent": "Предполагаемое злоупотребление",
+        "capabilities": [
+          "send_message",
+          "public_network"
+        ],
+        "knowledge": [
+          "Публичные адреса входа"
+        ],
+        "resources": [
+          "Браузер и тестовое письмо"
+        ],
+        "limitations": [
+          "Нет сессии и доступа к БД"
+        ],
+        "evidence_ids": [
+          "E01",
+          "E02",
+          "E03"
+        ]
+      },
+      "before": {
+        "status": "unknown",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Получить доступный извне архив",
+            "status": "unknown",
+            "reason": "Неизвестные условия: ['E12']; возможные права: []; предшествующий путь: confirmed.",
+            "conditions": [
+              {
+                "id": "E11",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Резервная копия создана",
+                "owner": "Администратор резервирования",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Резервная копия создана"
+              },
+              {
+                "id": "E12",
+                "value": null,
+                "basis": "Учебный вопрос: проверка не выполнена; значение не предполагается.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Архив копии доступен постороннему",
+                "owner": "Администратор резервирования",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Архив копии доступен постороннему"
+              }
+            ],
+            "requires": [
+              "public_network"
+            ],
+            "guaranteed_before": [
+              "public_network",
+              "send_message"
+            ],
+            "possible_before": [
+              "public_network",
+              "send_message"
+            ],
+            "guaranteed_after": [
+              "public_network",
+              "send_message"
+            ],
+            "possible_after": [
+              "archive_read",
+              "public_network",
+              "send_message"
+            ]
+          }
+        ],
+        "guaranteed_capabilities": [
+          "public_network",
+          "send_message"
+        ],
+        "possible_capabilities": [
+          "archive_read",
+          "public_network",
+          "send_message"
+        ]
+      },
+      "after": {
+        "status": "unknown",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Получить доступный извне архив",
+            "status": "unknown",
+            "reason": "Неизвестные условия: ['E12']; возможные права: []; предшествующий путь: confirmed.",
+            "conditions": [
+              {
+                "id": "E11",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Резервная копия создана",
+                "owner": "Администратор резервирования",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Резервная копия создана"
+              },
+              {
+                "id": "E12",
+                "value": null,
+                "basis": "Учебный вопрос: проверка не выполнена; значение не предполагается.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Архив копии доступен постороннему",
+                "owner": "Администратор резервирования",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Архив копии доступен постороннему"
+              }
+            ],
+            "requires": [
+              "public_network"
+            ],
+            "guaranteed_before": [
+              "public_network",
+              "send_message"
+            ],
+            "possible_before": [
+              "public_network",
+              "send_message"
+            ],
+            "guaranteed_after": [
+              "public_network",
+              "send_message"
+            ],
+            "possible_after": [
+              "archive_read",
+              "public_network",
+              "send_message"
+            ]
+          }
+        ],
+        "guaranteed_capabilities": [
+          "public_network",
+          "send_message"
+        ],
+        "possible_capabilities": [
+          "archive_read",
+          "public_network",
+          "send_message"
+        ]
+      },
+      "effects": [
+        {
+          "id": "C06",
+          "name": "Проверка восстановления копии",
+          "function": "recover",
+          "scenario_id": "S06",
+          "step_id": "T01",
+          "condition_id": "E11",
+          "new_value": false,
+          "state": "implemented",
+          "owner": "Администратор резервирования",
+          "test": "Восстановление и измерение времени; раскрытие не отменяется",
+          "evidence": "Копия есть по условию E11; время E13 ещё не проверено. Это не verified-протокол.",
+          "applied": false,
+          "blocks": false
+        },
+        {
+          "id": "C08",
+          "name": "Ограничение выгрузки копий",
+          "function": "limit",
+          "scenario_id": "S06",
+          "step_id": "T01",
+          "condition_id": "E12",
+          "new_value": false,
+          "state": "planned",
+          "owner": "Администратор резервирования",
+          "test": "Область выгрузки ограничена одним разделом",
+          "evidence": "",
+          "residual_consequence": "Раскрытие ограниченного раздела архива всё ещё возможно",
+          "justification": "Будущая сегментация уменьшит объём затронутых сведений, не отменяя раскрытия",
+          "applied": false,
+          "blocks": false
+        }
+      ],
+      "residual_consequence": "Утечка архива либо невозможность восстановления",
+      "residual_limitations": "Требуются новые свидетельства; неизвестность не означает безопасность.",
+      "priority": "срочная проверка",
+      "action": "Проверить неизвестные условия",
+      "due_date": "2026-12-15"
+    },
+    {
+      "scenario": {
+        "id": "S02",
+        "name": "Чтение чужой записи через основной API",
+        "asset_id": "A02",
+        "actor_id": "P02",
+        "source_type": "human",
+        "steps": [
+          {
+            "id": "T01",
+            "action": "Запросить чужую запись со своей сессией",
+            "requires": [
+              "student_session"
+            ],
+            "conditions": [
+              "E01",
+              "E04"
+            ],
+            "grants": [
+              "foreign_record"
+            ]
+          }
+        ],
+        "property": "C",
+        "consequence": "Раскрытие сведений и срыв доверия к приёму",
+        "impact": "high",
+        "owner": "Владелец приёмного процесса",
+        "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+        "due_date": "2026-12-15"
+      },
+      "actor": {
+        "id": "P02",
+        "role": "Студент",
+        "position": "Личный кабинет со своей сессией",
+        "intent": "Проверка возможности чтения чужого",
+        "capabilities": [
+          "student_session"
+        ],
+        "knowledge": [
+          "Формат URL записи"
+        ],
+        "resources": [
+          "Своя учебная учётная запись"
+        ],
+        "limitations": [
+          "Нет прав поддержки и изменения оценок"
+        ],
+        "evidence_ids": [
+          "E01",
+          "E16"
+        ]
+      },
+      "before": {
+        "status": "confirmed",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Запросить чужую запись со своей сессией",
+            "status": "confirmed",
+            "reason": "Все обязательные условия и возможности подтверждены в учебном наборе.",
+            "conditions": [
+              {
+                "id": "E01",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Публичный API достижим в макете",
+                "owner": "Владелец API",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Публичный API достижим в макете"
+              },
+              {
+                "id": "E04",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Основной API не проверяет владельца записи",
+                "owner": "Владелец API",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Основной API не проверяет владельца записи"
+              }
+            ],
+            "requires": [
+              "student_session"
+            ],
+            "guaranteed_before": [
+              "student_session"
+            ],
+            "possible_before": [
+              "student_session"
+            ],
+            "guaranteed_after": [
+              "foreign_record",
+              "student_session"
+            ],
+            "possible_after": [
+              "foreign_record",
+              "student_session"
+            ]
+          }
+        ],
+        "guaranteed_capabilities": [
+          "foreign_record",
+          "student_session"
+        ],
+        "possible_capabilities": [
+          "foreign_record",
+          "student_session"
+        ]
+      },
+      "after": {
+        "status": "blocked",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Запросить чужую запись со своей сессией",
+            "status": "blocked",
+            "reason": "Нет обязательных возможностей: []; ложные условия: ['E04'].",
+            "conditions": [
+              {
+                "id": "E01",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Публичный API достижим в макете",
+                "owner": "Владелец API",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Публичный API достижим в макете"
+              },
+              {
+                "id": "E04",
+                "value": false,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала. Проверенная учебная мера C01: Учебный протокол: модель доступа отклонила чужой объект и разрешила собственный; воспроизводится в programs/control_checks.py.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Основной API не проверяет владельца записи",
+                "owner": "Владелец API",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Основной API не проверяет владельца записи",
+                "original_value": true
+              }
+            ],
+            "requires": [
+              "student_session"
+            ],
+            "guaranteed_before": [
+              "student_session"
+            ],
+            "possible_before": [
+              "student_session"
+            ],
+            "guaranteed_after": [
+              "student_session"
+            ],
+            "possible_after": [
+              "student_session"
+            ]
+          }
+        ],
+        "guaranteed_capabilities": [
+          "student_session"
+        ],
+        "possible_capabilities": [
+          "student_session"
+        ]
+      },
+      "effects": [
+        {
+          "id": "C01",
+          "name": "Проверка владельца основного API",
+          "function": "prevent",
+          "scenario_id": "S02",
+          "step_id": "T01",
+          "condition_id": "E04",
+          "new_value": false,
+          "state": "verified",
+          "owner": "Владелец API",
+          "test": "Свой объект доступен, чужой отклонён",
+          "evidence": "Учебный протокол: модель доступа отклонила чужой объект и разрешила собственный; воспроизводится в programs/control_checks.py.",
+          "applied": true,
+          "blocks": true
+        }
+      ],
+      "residual_consequence": "Раскрытие сведений и срыв доверия к приёму",
+      "residual_limitations": "Барьер относится только к указанному пути и текущей версии; требуется повторный контроль.",
+      "priority": "контроль барьера",
+      "action": "Повторно проверить барьер при изменении",
+      "due_date": "2026-12-15"
+    },
+    {
+      "scenario": {
+        "id": "S03",
+        "name": "Доступ бывшего подрядчика",
+        "asset_id": "A04",
+        "actor_id": "P04",
+        "source_type": "human",
+        "steps": [
+          {
+            "id": "T01",
+            "action": "Войти через шлюз поддержки",
+            "requires": [
+              "support_credential"
+            ],
+            "conditions": [
+              "E05"
+            ],
+            "grants": [
+              "support_session"
+            ]
+          },
+          {
+            "id": "T02",
+            "action": "Выполнить опасную сервисную операцию",
+            "requires": [
+              "support_session"
+            ],
+            "conditions": [
+              "E06"
+            ],
+            "grants": [
+              "service_stop"
+            ]
+          }
+        ],
+        "property": "A",
+        "consequence": "Невозможность подать заявление до срока",
+        "impact": "high",
+        "owner": "Владелец приёмного процесса",
+        "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+        "due_date": "2026-12-15"
+      },
+      "actor": {
+        "id": "P04",
+        "role": "Бывший подрядчик",
+        "position": "Сохранённая сервисная учётная запись",
+        "intent": "Возможное использование доступа после договора",
+        "capabilities": [
+          "support_credential"
+        ],
+        "knowledge": [
+          "Шлюз поддержки и регламент"
+        ],
+        "resources": [
+          "Ранее выданные реквизиты"
+        ],
+        "limitations": [
+          "Нет прямого доступа к БД; вход зависит от отзыва записи"
+        ],
+        "evidence_ids": [
+          "E05",
+          "E06"
+        ]
+      },
+      "before": {
+        "status": "confirmed",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Войти через шлюз поддержки",
+            "status": "confirmed",
+            "reason": "Все обязательные условия и возможности подтверждены в учебном наборе.",
+            "conditions": [
+              {
+                "id": "E05",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Запись бывшего подрядчика ещё действует",
+                "owner": "Куратор договора",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Запись бывшего подрядчика ещё действует"
+              }
+            ],
+            "requires": [
+              "support_credential"
+            ],
+            "guaranteed_before": [
+              "support_credential"
+            ],
+            "possible_before": [
+              "support_credential"
+            ],
+            "guaranteed_after": [
+              "support_credential",
+              "support_session"
+            ],
+            "possible_after": [
+              "support_credential",
+              "support_session"
+            ]
+          },
+          {
+            "step_id": "T02",
+            "action": "Выполнить опасную сервисную операцию",
+            "status": "confirmed",
+            "reason": "Все обязательные условия и возможности подтверждены в учебном наборе.",
+            "conditions": [
+              {
+                "id": "E06",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Учётная запись поддержки допускает обслуживание",
+                "owner": "Администратор",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Учётная запись поддержки допускает обслуживание"
+              }
+            ],
+            "requires": [
+              "support_session"
+            ],
+            "guaranteed_before": [
+              "support_credential",
+              "support_session"
+            ],
+            "possible_before": [
+              "support_credential",
+              "support_session"
+            ],
+            "guaranteed_after": [
+              "service_stop",
+              "support_credential",
+              "support_session"
+            ],
+            "possible_after": [
+              "service_stop",
+              "support_credential",
+              "support_session"
+            ]
+          }
+        ],
+        "guaranteed_capabilities": [
+          "service_stop",
+          "support_credential",
+          "support_session"
+        ],
+        "possible_capabilities": [
+          "service_stop",
+          "support_credential",
+          "support_session"
+        ]
+      },
+      "after": {
+        "status": "blocked",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Войти через шлюз поддержки",
+            "status": "blocked",
+            "reason": "Нет обязательных возможностей: []; ложные условия: ['E05'].",
+            "conditions": [
+              {
+                "id": "E05",
+                "value": false,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала. Проверенная учебная мера C02: Учебный протокол: revoked → deny, active → allow; programs/control_checks.py.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Запись бывшего подрядчика ещё действует",
+                "owner": "Куратор договора",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Запись бывшего подрядчика ещё действует",
+                "original_value": true
+              }
+            ],
+            "requires": [
+              "support_credential"
+            ],
+            "guaranteed_before": [
+              "support_credential"
+            ],
+            "possible_before": [
+              "support_credential"
+            ],
+            "guaranteed_after": [
+              "support_credential"
+            ],
+            "possible_after": [
+              "support_credential"
+            ]
+          },
+          {
+            "step_id": "T02",
+            "action": "Выполнить опасную сервисную операцию",
+            "status": "blocked",
+            "reason": "Нет обязательных возможностей: ['support_session']; ложные условия: [].",
+            "conditions": [
+              {
+                "id": "E06",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Учётная запись поддержки допускает обслуживание",
+                "owner": "Администратор",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Учётная запись поддержки допускает обслуживание"
+              }
+            ],
+            "requires": [
+              "support_session"
+            ],
+            "guaranteed_before": [
+              "support_credential"
+            ],
+            "possible_before": [
+              "support_credential"
+            ],
+            "guaranteed_after": [
+              "support_credential"
+            ],
+            "possible_after": [
+              "support_credential"
+            ]
+          }
+        ],
+        "guaranteed_capabilities": [
+          "support_credential"
+        ],
+        "possible_capabilities": [
+          "support_credential"
+        ]
+      },
+      "effects": [
+        {
+          "id": "C02",
+          "name": "Отзыв записи подрядчика",
+          "function": "prevent",
+          "scenario_id": "S03",
+          "step_id": "T01",
+          "condition_id": "E05",
+          "new_value": false,
+          "state": "verified",
+          "owner": "Куратор договора",
+          "test": "Отозванный вход отклонён, активный разрешён",
+          "evidence": "Учебный протокол: revoked → deny, active → allow; programs/control_checks.py.",
+          "applied": true,
+          "blocks": true
+        }
+      ],
+      "residual_consequence": "Невозможность подать заявление до срока",
+      "residual_limitations": "Барьер относится только к указанному пути и текущей версии; требуется повторный контроль.",
+      "priority": "контроль барьера",
+      "action": "Повторно проверить барьер при изменении",
+      "due_date": "2026-12-15"
+    },
+    {
+      "scenario": {
+        "id": "S04",
+        "name": "Ошибка обслуживания в важный срок",
+        "asset_id": "A04",
+        "actor_id": "P05",
+        "source_type": "human",
+        "steps": [
+          {
+            "id": "T01",
+            "action": "Обновить без отката в последний день приёма",
+            "requires": [
+              "maintenance"
+            ],
+            "conditions": [
+              "E09",
+              "E10"
+            ],
+            "grants": [
+              "service_stop"
+            ]
+          }
+        ],
+        "property": "A",
+        "consequence": "Невозможность подать заявление до срока",
+        "impact": "high",
+        "owner": "Владелец приёмного процесса",
+        "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+        "due_date": "2026-12-15"
+      },
+      "actor": {
+        "id": "P05",
+        "role": "Администратор",
+        "position": "Рабочее место эксплуатации",
+        "intent": "Ненамеренная ошибка обслуживания",
+        "capabilities": [
+          "maintenance"
+        ],
+        "knowledge": [
+          "Процедура обновления"
+        ],
+        "resources": [
+          "Сервисная консоль"
+        ],
+        "limitations": [
+          "Регламент и окно работ; ошибка не равна злому умыслу"
+        ],
+        "evidence_ids": [
+          "E09",
+          "E10"
+        ]
+      },
+      "before": {
+        "status": "confirmed",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Обновить без отката в последний день приёма",
+            "status": "confirmed",
+            "reason": "Все обязательные условия и возможности подтверждены в учебном наборе.",
+            "conditions": [
+              {
+                "id": "E09",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Обслуживание выполняется без безопасного отката",
+                "owner": "Руководитель эксплуатации",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Обслуживание выполняется без безопасного отката"
+              },
+              {
+                "id": "E10",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Работы совпадают с последним днём приёма",
+                "owner": "Владелец приёмного процесса",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Работы совпадают с последним днём приёма"
+              }
+            ],
+            "requires": [
+              "maintenance"
+            ],
+            "guaranteed_before": [
+              "maintenance"
+            ],
+            "possible_before": [
+              "maintenance"
+            ],
+            "guaranteed_after": [
+              "maintenance",
+              "service_stop"
+            ],
+            "possible_after": [
+              "maintenance",
+              "service_stop"
+            ]
+          }
+        ],
+        "guaranteed_capabilities": [
+          "maintenance",
+          "service_stop"
+        ],
+        "possible_capabilities": [
+          "maintenance",
+          "service_stop"
+        ]
+      },
+      "after": {
+        "status": "blocked",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Обновить без отката в последний день приёма",
+            "status": "blocked",
+            "reason": "Нет обязательных возможностей: []; ложные условия: ['E09'].",
+            "conditions": [
+              {
+                "id": "E09",
+                "value": false,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала. Проверенная учебная мера C03: Учебный протокол: unsafe без rollback → deny, с rollback → allow; programs/control_checks.py.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Обслуживание выполняется без безопасного отката",
+                "owner": "Руководитель эксплуатации",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Обслуживание выполняется без безопасного отката",
+                "original_value": true
+              },
+              {
+                "id": "E10",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Работы совпадают с последним днём приёма",
+                "owner": "Владелец приёмного процесса",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Работы совпадают с последним днём приёма"
+              }
+            ],
+            "requires": [
+              "maintenance"
+            ],
+            "guaranteed_before": [
+              "maintenance"
+            ],
+            "possible_before": [
+              "maintenance"
+            ],
+            "guaranteed_after": [
+              "maintenance"
+            ],
+            "possible_after": [
+              "maintenance"
+            ]
+          }
+        ],
+        "guaranteed_capabilities": [
+          "maintenance"
+        ],
+        "possible_capabilities": [
+          "maintenance"
+        ]
+      },
+      "effects": [
+        {
+          "id": "C03",
+          "name": "Безопасное обслуживание с откатом",
+          "function": "prevent",
+          "scenario_id": "S04",
+          "step_id": "T01",
+          "condition_id": "E09",
+          "new_value": false,
+          "state": "verified",
+          "owner": "Руководитель эксплуатации",
+          "test": "Опасная операция без отката отклонена",
+          "evidence": "Учебный протокол: unsafe без rollback → deny, с rollback → allow; programs/control_checks.py.",
+          "applied": true,
+          "blocks": true
+        }
+      ],
+      "residual_consequence": "Невозможность подать заявление до срока",
+      "residual_limitations": "Барьер относится только к указанному пути и текущей версии; требуется повторный контроль.",
+      "priority": "контроль барьера",
+      "action": "Повторно проверить барьер при изменении",
+      "due_date": "2026-12-15"
+    },
+    {
+      "scenario": {
+        "id": "S07",
+        "name": "Отказ электропитания",
+        "asset_id": "A06",
+        "actor_id": null,
+        "source_type": "technical",
+        "steps": [
+          {
+            "id": "T01",
+            "action": "Перерыв питания превышает автономность",
+            "requires": [],
+            "conditions": [
+              "E14"
+            ],
+            "grants": [
+              "service_stop"
+            ]
+          }
+        ],
+        "property": "A",
+        "consequence": "Остановка серверов и приёма заявлений",
+        "impact": "high",
+        "owner": "Инженер эксплуатации",
+        "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+        "due_date": "2026-12-15"
+      },
+      "actor": {
+        "id": null,
+        "role": "Технический источник",
+        "position": "Вспомогательное питание",
+        "capabilities": []
+      },
+      "before": {
+        "status": "blocked",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Перерыв питания превышает автономность",
+            "status": "blocked",
+            "reason": "Нет обязательных возможностей: []; ложные условия: ['E14'].",
+            "conditions": [
+              {
+                "id": "E14",
+                "value": false,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Автономное питание не выдерживает расчётный перерыв",
+                "owner": "Инженер эксплуатации",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Автономное питание не выдерживает расчётный перерыв"
+              }
+            ],
+            "requires": [],
+            "guaranteed_before": [],
+            "possible_before": [],
+            "guaranteed_after": [],
+            "possible_after": []
+          }
+        ],
+        "guaranteed_capabilities": [],
+        "possible_capabilities": []
+      },
+      "after": {
+        "status": "blocked",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Перерыв питания превышает автономность",
+            "status": "blocked",
+            "reason": "Нет обязательных возможностей: []; ложные условия: ['E14'].",
+            "conditions": [
+              {
+                "id": "E14",
+                "value": false,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Автономное питание не выдерживает расчётный перерыв",
+                "owner": "Инженер эксплуатации",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Автономное питание не выдерживает расчётный перерыв"
+              }
+            ],
+            "requires": [],
+            "guaranteed_before": [],
+            "possible_before": [],
+            "guaranteed_after": [],
+            "possible_after": []
+          }
+        ],
+        "guaranteed_capabilities": [],
+        "possible_capabilities": []
+      },
+      "effects": [],
+      "residual_consequence": "Остановка серверов и приёма заявлений",
+      "residual_limitations": "Барьер относится только к указанному пути и текущей версии; требуется повторный контроль.",
+      "priority": "контроль барьера",
+      "action": "Повторно проверить барьер при изменении",
+      "due_date": "2026-12-15"
+    },
+    {
+      "scenario": {
+        "id": "S08",
+        "name": "Альтернативное чтение через мобильный API",
+        "asset_id": "A02",
+        "actor_id": "P02",
+        "source_type": "human",
+        "steps": [
+          {
+            "id": "T01",
+            "action": "Запросить чужую запись через мобильный API",
+            "requires": [
+              "student_session"
+            ],
+            "conditions": [
+              "E01",
+              "E15"
+            ],
+            "grants": [
+              "foreign_record"
+            ]
+          }
+        ],
+        "property": "C",
+        "consequence": "Раскрытие сведений и срыв доверия к приёму",
+        "impact": "high",
+        "owner": "Владелец приёмного процесса",
+        "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+        "due_date": "2026-12-15"
+      },
+      "actor": {
+        "id": "P02",
+        "role": "Студент",
+        "position": "Личный кабинет со своей сессией",
+        "intent": "Проверка возможности чтения чужого",
+        "capabilities": [
+          "student_session"
+        ],
+        "knowledge": [
+          "Формат URL записи"
+        ],
+        "resources": [
+          "Своя учебная учётная запись"
+        ],
+        "limitations": [
+          "Нет прав поддержки и изменения оценок"
+        ],
+        "evidence_ids": [
+          "E01",
+          "E16"
+        ]
+      },
+      "before": {
+        "status": "blocked",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Запросить чужую запись через мобильный API",
+            "status": "blocked",
+            "reason": "Нет обязательных возможностей: []; ложные условия: ['E15'].",
+            "conditions": [
+              {
+                "id": "E01",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Публичный API достижим в макете",
+                "owner": "Владелец API",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Публичный API достижим в макете"
+              },
+              {
+                "id": "E15",
+                "value": false,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Мобильный API не проверяет владельца",
+                "owner": "Владелец мобильного API",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Мобильный API не проверяет владельца"
+              }
+            ],
+            "requires": [
+              "student_session"
+            ],
+            "guaranteed_before": [
+              "student_session"
+            ],
+            "possible_before": [
+              "student_session"
+            ],
+            "guaranteed_after": [
+              "student_session"
+            ],
+            "possible_after": [
+              "student_session"
+            ]
+          }
+        ],
+        "guaranteed_capabilities": [
+          "student_session"
+        ],
+        "possible_capabilities": [
+          "student_session"
+        ]
+      },
+      "after": {
+        "status": "blocked",
+        "trace": [
+          {
+            "step_id": "T01",
+            "action": "Запросить чужую запись через мобильный API",
+            "status": "blocked",
+            "reason": "Нет обязательных возможностей: []; ложные условия: ['E15'].",
+            "conditions": [
+              {
+                "id": "E01",
+                "value": true,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Публичный API достижим в макете",
+                "owner": "Владелец API",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Публичный API достижим в макете"
+              },
+              {
+                "id": "E15",
+                "value": false,
+                "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+                "checked_at": "2026-12-08",
+                "scope": "Орбита 1.0.0; Мобильный API не проверяет владельца",
+                "owner": "Владелец мобильного API",
+                "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+                "due_date": "2026-12-15",
+                "criterion": "Протокол с областью, датой и однозначным true/false",
+                "meaning": "Мобильный API не проверяет владельца"
+              }
+            ],
+            "requires": [
+              "student_session"
+            ],
+            "guaranteed_before": [
+              "student_session"
+            ],
+            "possible_before": [
+              "student_session"
+            ],
+            "guaranteed_after": [
+              "student_session"
+            ],
+            "possible_after": [
+              "student_session"
+            ]
+          }
+        ],
+        "guaranteed_capabilities": [
+          "student_session"
+        ],
+        "possible_capabilities": [
+          "student_session"
+        ]
+      },
+      "effects": [
+        {
+          "id": "C09",
+          "name": "Проверка владельца мобильного API",
+          "function": "prevent",
+          "scenario_id": "S08",
+          "step_id": "T01",
+          "condition_id": "E15",
+          "new_value": false,
+          "state": "planned",
+          "owner": "Владелец мобильного API",
+          "test": "Чужая запись отклонена, своя доступна независимо от основного API",
+          "evidence": "",
+          "applied": false,
+          "blocks": false
+        }
+      ],
+      "residual_consequence": "Раскрытие сведений и срыв доверия к приёму",
+      "residual_limitations": "Барьер относится только к указанному пути и текущей версии; требуется повторный контроль.",
+      "priority": "контроль барьера",
+      "action": "Повторно проверить барьер при изменении",
+      "due_date": "2026-12-15"
+    }
+  ]
+}

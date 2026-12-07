@@ -1,0 +1,257 @@
+[
+  {
+    "id": "S01",
+    "name": "Обман пользователя и отдельная проверка входа",
+    "asset_id": "MISSING",
+    "actor_id": "P01",
+    "source_type": "human",
+    "steps": [
+      {
+        "id": "T01",
+        "action": "Получить пароль через обман",
+        "requires": [
+          "send_message"
+        ],
+        "conditions": [
+          "E02"
+        ],
+        "grants": [
+          "password"
+        ]
+      },
+      {
+        "id": "T02",
+        "action": "Войти с учётом второго фактора",
+        "requires": [
+          "password",
+          "public_network"
+        ],
+        "conditions": [
+          "E01",
+          "E03"
+        ],
+        "grants": [
+          "student_session"
+        ]
+      }
+    ],
+    "property": "C",
+    "consequence": "Захват кабинета и действия от имени студента",
+    "impact": "high",
+    "owner": "Администратор IAM",
+    "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+    "due_date": "2026-12-15"
+  },
+  {
+    "id": "S02",
+    "name": "Чтение чужой записи через основной API",
+    "asset_id": "A02",
+    "actor_id": "P02",
+    "source_type": "human",
+    "steps": [
+      {
+        "id": "T01",
+        "action": "Запросить чужую запись со своей сессией",
+        "requires": [
+          "student_session"
+        ],
+        "conditions": [
+          "E01",
+          "E04"
+        ],
+        "grants": [
+          "foreign_record"
+        ]
+      }
+    ],
+    "property": "C",
+    "consequence": "Раскрытие сведений и срыв доверия к приёму",
+    "impact": "high",
+    "owner": "Владелец приёмного процесса",
+    "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+    "due_date": "2026-12-15"
+  },
+  {
+    "id": "S03",
+    "name": "Доступ бывшего подрядчика",
+    "asset_id": "A04",
+    "actor_id": "P04",
+    "source_type": "human",
+    "steps": [
+      {
+        "id": "T01",
+        "action": "Войти через шлюз поддержки",
+        "requires": [
+          "support_credential"
+        ],
+        "conditions": [
+          "E05"
+        ],
+        "grants": [
+          "support_session"
+        ]
+      },
+      {
+        "id": "T02",
+        "action": "Выполнить опасную сервисную операцию",
+        "requires": [
+          "support_session"
+        ],
+        "conditions": [
+          "E06"
+        ],
+        "grants": [
+          "service_stop"
+        ]
+      }
+    ],
+    "property": "A",
+    "consequence": "Невозможность подать заявление до срока",
+    "impact": "high",
+    "owner": "Владелец приёмного процесса",
+    "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+    "due_date": "2026-12-15"
+  },
+  {
+    "id": "S04",
+    "name": "Ошибка обслуживания в важный срок",
+    "asset_id": "A04",
+    "actor_id": "P05",
+    "source_type": "human",
+    "steps": [
+      {
+        "id": "T01",
+        "action": "Обновить без отката в последний день приёма",
+        "requires": [
+          "maintenance"
+        ],
+        "conditions": [
+          "E09",
+          "E10"
+        ],
+        "grants": [
+          "service_stop"
+        ]
+      }
+    ],
+    "property": "A",
+    "consequence": "Невозможность подать заявление до срока",
+    "impact": "high",
+    "owner": "Владелец приёмного процесса",
+    "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+    "due_date": "2026-12-15"
+  },
+  {
+    "id": "S05",
+    "name": "Подмена оценки после закрытия ведомости",
+    "asset_id": "A03",
+    "actor_id": "P03",
+    "source_type": "human",
+    "steps": [
+      {
+        "id": "T01",
+        "action": "Изменить оценку своего курса без согласования",
+        "requires": [
+          "teacher_session"
+        ],
+        "conditions": [
+          "E07",
+          "E08"
+        ],
+        "grants": [
+          "changed_grade"
+        ]
+      }
+    ],
+    "property": "I",
+    "consequence": "Ошибочные результаты аттестации",
+    "impact": "high",
+    "owner": "Учебный отдел",
+    "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+    "due_date": "2026-12-15"
+  },
+  {
+    "id": "S06",
+    "name": "Раскрытие резервной копии",
+    "asset_id": "A05",
+    "actor_id": "P01",
+    "source_type": "human",
+    "steps": [
+      {
+        "id": "T01",
+        "action": "Получить доступный извне архив",
+        "requires": [
+          "public_network"
+        ],
+        "conditions": [
+          "E11",
+          "E12"
+        ],
+        "grants": [
+          "archive_read"
+        ]
+      }
+    ],
+    "property": "C",
+    "consequence": "Утечка архива либо невозможность восстановления",
+    "impact": "high",
+    "owner": "Администратор резервирования",
+    "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+    "due_date": "2026-12-15"
+  },
+  {
+    "id": "S07",
+    "name": "Отказ электропитания",
+    "asset_id": "A06",
+    "actor_id": null,
+    "source_type": "technical",
+    "steps": [
+      {
+        "id": "T01",
+        "action": "Перерыв питания превышает автономность",
+        "requires": [],
+        "conditions": [
+          "E14"
+        ],
+        "grants": [
+          "service_stop"
+        ]
+      }
+    ],
+    "property": "A",
+    "consequence": "Остановка серверов и приёма заявлений",
+    "impact": "high",
+    "owner": "Инженер эксплуатации",
+    "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+    "due_date": "2026-12-15"
+  },
+  {
+    "id": "S08",
+    "name": "Альтернативное чтение через мобильный API",
+    "asset_id": "A02",
+    "actor_id": "P02",
+    "source_type": "human",
+    "steps": [
+      {
+        "id": "T01",
+        "action": "Запросить чужую запись через мобильный API",
+        "requires": [
+          "student_session"
+        ],
+        "conditions": [
+          "E01",
+          "E15"
+        ],
+        "grants": [
+          "foreign_record"
+        ]
+      }
+    ],
+    "property": "C",
+    "consequence": "Раскрытие сведений и срыв доверия к приёму",
+    "impact": "high",
+    "owner": "Владелец приёмного процесса",
+    "review_trigger": "Изменение интерфейса, прав, регламента, результатов проверки или инцидент",
+    "due_date": "2026-12-15"
+  }
+]

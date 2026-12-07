@@ -1,0 +1,125 @@
+{
+  "version": "1.0.0",
+  "system_id": "ORB-PORTAL",
+  "input_sha256": {
+    "system.json": "c20a0e3756c5476d55f1564c9bdb21860ff0f6341b84c9c3c49e91fc714bc158",
+    "actors.json": "ecfcc588ffc07f6bca087ce1faa47c4a60d5ba69d5621a7c6c1fae751c6207dc",
+    "evidence.json": "50a2f628ed03187cc17b7afdb104c2eb0f29b4be37f8d4e15610338ff0aef81f",
+    "scenarios.json": "13ff388539fd46c71942d7766fe06bb77fe12343a603a7c21ac2d45fdcad9678",
+    "controls.json": "0fef3a003361fffa4ccdce035eff46e8e7f556f81bfe73bec5cf98a0f215858b",
+    "sources.json": "18cd91e0a94e05ff7df5ac04350df5a391f4f505edabae488f418093e1834228"
+  },
+  "actors": [
+    {
+      "id": "P01",
+      "role": "Внешний участник",
+      "position": "Вне контура, без аккаунта",
+      "intent": "Предполагаемое злоупотребление",
+      "capabilities": [
+        "send_message",
+        "public_network"
+      ],
+      "knowledge": [
+        "Публичные адреса входа"
+      ],
+      "resources": [
+        "Браузер и тестовое письмо"
+      ],
+      "limitations": [
+        "Нет сессии и доступа к БД"
+      ],
+      "evidence_ids": [
+        "E01",
+        "E02",
+        "E03"
+      ]
+    },
+    {
+      "id": "P02",
+      "role": "Студент",
+      "position": "Личный кабинет со своей сессией",
+      "intent": "Проверка возможности чтения чужого",
+      "capabilities": [
+        "student_session"
+      ],
+      "knowledge": [
+        "Формат URL записи"
+      ],
+      "resources": [
+        "Своя учебная учётная запись"
+      ],
+      "limitations": [
+        "Нет прав поддержки и изменения оценок"
+      ],
+      "evidence_ids": [
+        "E01",
+        "E16"
+      ]
+    },
+    {
+      "id": "P03",
+      "role": "Преподаватель",
+      "position": "Кабинет своего курса",
+      "intent": "Возможное злоупотребление служебным доступом",
+      "capabilities": [
+        "teacher_session"
+      ],
+      "knowledge": [
+        "Порядок закрытия ведомости"
+      ],
+      "resources": [
+        "Учётная запись преподавателя"
+      ],
+      "limitations": [
+        "Только свой курс, нет администрирования"
+      ],
+      "evidence_ids": [
+        "E07"
+      ]
+    },
+    {
+      "id": "P04",
+      "role": "Бывший подрядчик",
+      "position": "Сохранённая сервисная учётная запись",
+      "intent": "Возможное использование доступа после договора",
+      "capabilities": [
+        "support_credential"
+      ],
+      "knowledge": [
+        "Шлюз поддержки и регламент"
+      ],
+      "resources": [
+        "Ранее выданные реквизиты"
+      ],
+      "limitations": [
+        "Нет прямого доступа к БД; вход зависит от отзыва записи"
+      ],
+      "evidence_ids": [
+        "E05",
+        "E06"
+      ]
+    },
+    {
+      "id": "P05",
+      "role": "Администратор",
+      "position": "Рабочее место эксплуатации",
+      "intent": "Ненамеренная ошибка обслуживания",
+      "capabilities": [
+        "maintenance"
+      ],
+      "knowledge": [
+        "Процедура обновления"
+      ],
+      "resources": [
+        "Сервисная консоль"
+      ],
+      "limitations": [
+        "Регламент и окно работ; ошибка не равна злому умыслу"
+      ],
+      "evidence_ids": [
+        "E09",
+        "E10"
+      ]
+    }
+  ]
+}

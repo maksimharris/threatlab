@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-08",
+  "tests": 43,
+  "test_failures": 0,
+  "test_errors": 0,
+  "local_policy_checks": 8,
+  "controlled_defects": 3,
+  "single_condition_experiments": 4,
+  "input_shapes_inspected": 448,
+  "unhandled_validation_errors": 0,
+  "cli_checks": "reports/cli_checks.json",
+  "input_sha256": {
+    "actors.json": "ecfcc588ffc07f6bca087ce1faa47c4a60d5ba69d5621a7c6c1fae751c6207dc",
+    "controls.json": "0fef3a003361fffa4ccdce035eff46e8e7f556f81bfe73bec5cf98a0f215858b",
+    "evidence.json": "50a2f628ed03187cc17b7afdb104c2eb0f29b4be37f8d4e15610338ff0aef81f",
+    "scenarios.json": "13ff388539fd46c71942d7766fe06bb77fe12343a603a7c21ac2d45fdcad9678",
+    "sources.json": "18cd91e0a94e05ff7df5ac04350df5a391f4f505edabae488f418093e1834228",
+    "system.json": "c20a0e3756c5476d55f1564c9bdb21860ff0f6341b84c9c3c49e91fc714bc158"
+  },
+  "word_report": {
+    "pages": 25,
+    "renderer": "Microsoft Word PDF export",
+    "visual_review": "Все 25 страниц проверены; исправлен разрыв строки таблицы; проверены последние две страницы"
+  },
+  "consistency": "Версия и SHA-256 совпадают в паспорте модели, модели нарушителя, плане и маркере запуска",
+  "limitations": "Только учебный макет. Проверки действующего портала не выполнялись."
+}

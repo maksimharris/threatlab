@@ -1,0 +1,133 @@
+{
+  "version": "1.0.0",
+  "input_sha256": {
+    "system.json": "c20a0e3756c5476d55f1564c9bdb21860ff0f6341b84c9c3c49e91fc714bc158",
+    "actors.json": "ecfcc588ffc07f6bca087ce1faa47c4a60d5ba69d5621a7c6c1fae751c6207dc",
+    "evidence.json": "50a2f628ed03187cc17b7afdb104c2eb0f29b4be37f8d4e15610338ff0aef81f",
+    "scenarios.json": "13ff388539fd46c71942d7766fe06bb77fe12343a603a7c21ac2d45fdcad9678",
+    "controls.json": "0fef3a003361fffa4ccdce035eff46e8e7f556f81bfe73bec5cf98a0f215858b",
+    "sources.json": "18cd91e0a94e05ff7df5ac04350df5a391f4f505edabae488f418093e1834228"
+  },
+  "scenario_id": "S02",
+  "before": {
+    "status": "confirmed",
+    "trace": [
+      {
+        "step_id": "T01",
+        "action": "Запросить чужую запись со своей сессией",
+        "status": "confirmed",
+        "reason": "Все обязательные условия и возможности подтверждены в учебном наборе.",
+        "conditions": [
+          {
+            "id": "E01",
+            "value": true,
+            "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+            "checked_at": "2026-12-08",
+            "scope": "Орбита 1.0.0; Публичный API достижим в макете",
+            "owner": "Владелец API",
+            "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+            "due_date": "2026-12-15",
+            "criterion": "Протокол с областью, датой и однозначным true/false",
+            "meaning": "Публичный API достижим в макете"
+          },
+          {
+            "id": "E04",
+            "value": true,
+            "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+            "checked_at": "2026-12-08",
+            "scope": "Орбита 1.0.0; Основной API не проверяет владельца записи",
+            "owner": "Владелец API",
+            "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+            "due_date": "2026-12-15",
+            "criterion": "Протокол с областью, датой и однозначным true/false",
+            "meaning": "Основной API не проверяет владельца записи"
+          }
+        ],
+        "requires": [
+          "student_session"
+        ],
+        "guaranteed_before": [
+          "student_session"
+        ],
+        "possible_before": [
+          "student_session"
+        ],
+        "guaranteed_after": [
+          "foreign_record",
+          "student_session"
+        ],
+        "possible_after": [
+          "foreign_record",
+          "student_session"
+        ]
+      }
+    ],
+    "guaranteed_capabilities": [
+      "foreign_record",
+      "student_session"
+    ],
+    "possible_capabilities": [
+      "foreign_record",
+      "student_session"
+    ]
+  },
+  "after": {
+    "status": "blocked",
+    "trace": [
+      {
+        "step_id": "T01",
+        "action": "Запросить чужую запись со своей сессией",
+        "status": "blocked",
+        "reason": "Нет обязательных возможностей: []; ложные условия: ['E04'].",
+        "conditions": [
+          {
+            "id": "E01",
+            "value": true,
+            "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+            "checked_at": "2026-12-08",
+            "scope": "Орбита 1.0.0; Публичный API достижим в макете",
+            "owner": "Владелец API",
+            "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+            "due_date": "2026-12-15",
+            "criterion": "Протокол с областью, датой и однозначным true/false",
+            "meaning": "Публичный API достижим в макете"
+          },
+          {
+            "id": "E04",
+            "value": false,
+            "basis": "Явно заданное условие учебного макета, не результат обследования реального портала. Проверенная учебная мера C01: Учебный протокол: модель доступа отклонила чужой объект и разрешила собственный; воспроизводится в programs/control_checks.py.",
+            "checked_at": "2026-12-08",
+            "scope": "Орбита 1.0.0; Основной API не проверяет владельца записи",
+            "owner": "Владелец API",
+            "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+            "due_date": "2026-12-15",
+            "criterion": "Протокол с областью, датой и однозначным true/false",
+            "meaning": "Основной API не проверяет владельца записи",
+            "original_value": true
+          }
+        ],
+        "requires": [
+          "student_session"
+        ],
+        "guaranteed_before": [
+          "student_session"
+        ],
+        "possible_before": [
+          "student_session"
+        ],
+        "guaranteed_after": [
+          "student_session"
+        ],
+        "possible_after": [
+          "student_session"
+        ]
+      }
+    ],
+    "guaranteed_capabilities": [
+      "student_session"
+    ],
+    "possible_capabilities": [
+      "student_session"
+    ]
+  }
+}

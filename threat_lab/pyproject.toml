@@ -1,0 +1,9 @@
+[project]
+name = "threat-lab"
+version = "1.0.0"
+description = "Offline educational threat and actor model for the Orbita portal"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.ruff]
+line-length = 120

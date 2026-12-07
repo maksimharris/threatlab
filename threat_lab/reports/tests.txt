@@ -1,0 +1,277 @@
+test_audit_and_restoration (tests.test_controls.ControlTests.test_audit_and_restoration) ... ok
+test_complete_utf8_export (tests.test_controls.ControlTests.test_complete_utf8_export) ... ok
+test_conflict (tests.test_controls.ControlTests.test_conflict) ... ok
+test_detection_no_block (tests.test_controls.ControlTests.test_detection_no_block) ... ok
+test_fixture_summary (tests.test_controls.ControlTests.test_fixture_summary) ... ok
+test_limit_no_block (tests.test_controls.ControlTests.test_limit_no_block) ... ok
+test_other_scenario (tests.test_controls.ControlTests.test_other_scenario) ... ok
+test_planned_no_effect (tests.test_controls.ControlTests.test_planned_no_effect) ... ok
+test_preserve_legal_access (tests.test_controls.ControlTests.test_preserve_legal_access) ... ok
+test_recovery_no_block (tests.test_controls.ControlTests.test_recovery_no_block) ... ok
+test_shared_question_deduplicated (tests.test_controls.ControlTests.test_shared_question_deduplicated) ... ok
+test_step_scope (tests.test_controls.ControlTests.test_step_scope) ... ok
+test_unknown_task (tests.test_controls.ControlTests.test_unknown_task) ... ok
+test_verified_prevent (tests.test_controls.ControlTests.test_verified_prevent) ... ok
+test_verified_protocol_replays (tests.test_controls.ControlTests.test_verified_protocol_replays) ... ok
+test_alternative (tests.test_engine.EngineTests.test_alternative) ... ok
+test_bad_engine_input (tests.test_engine.EngineTests.test_bad_engine_input) ... ok
+test_confirmed (tests.test_engine.EngineTests.test_confirmed) ... ok
+test_false (tests.test_engine.EngineTests.test_false) ... ok
+test_grant_next_step (tests.test_engine.EngineTests.test_grant_next_step) ... ok
+test_immutable (tests.test_engine.EngineTests.test_immutable) ... ok
+test_missing_capability (tests.test_engine.EngineTests.test_missing_capability) ... ok
+test_possible_right_not_guaranteed (tests.test_engine.EngineTests.test_possible_right_not_guaranteed) ... ok
+test_priority_matrix (tests.test_engine.EngineTests.test_priority_matrix) ... ok
+test_repeatable (tests.test_engine.EngineTests.test_repeatable) ... ok
+test_technical (tests.test_engine.EngineTests.test_technical) ... ok
+test_unknown (tests.test_engine.EngineTests.test_unknown) ... ok
+test_unknown_before_false (tests.test_engine.EngineTests.test_unknown_before_false) ... ok
+test_bad_json (tests.test_validation.ValidationTests.test_bad_json) ... ok
+test_bad_structure (tests.test_validation.ValidationTests.test_bad_structure) ... ok
+test_duplicate (tests.test_validation.ValidationTests.test_duplicate) ... ok
+test_empty_basis (tests.test_validation.ValidationTests.test_empty_basis) ... ok
+test_input_exit_no_export (tests.test_validation.ValidationTests.test_input_exit_no_export) ... system.json: [Errno 2] No such file or directory: 'C:\\Users\\2BA0~1\\AppData\\Local\\Temp\\tmp9sr54d17\\missing\\system.json'
+ok
+test_integer_bool (tests.test_validation.ValidationTests.test_integer_bool) ... ok
+test_missing_asset (tests.test_validation.ValidationTests.test_missing_asset) ... ok
+test_missing_field (tests.test_validation.ValidationTests.test_missing_field) ... ok
+test_missing_file (tests.test_validation.ValidationTests.test_missing_file) ... ok
+test_string_bool (tests.test_validation.ValidationTests.test_string_bool) ... ok
+test_technical_actor_contradiction (tests.test_validation.ValidationTests.test_technical_actor_contradiction) ... ok
+test_unknown_condition (tests.test_validation.ValidationTests.test_unknown_condition) ... ok
+test_valid (tests.test_validation.ValidationTests.test_valid) ... ok
+test_verified_without_protocol (tests.test_validation.ValidationTests.test_verified_without_protocol) ... ok
+test_write_exit (tests.test_validation.ValidationTests.test_write_exit) ... Ошибка записи: test-denied
+ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.813s
+
+OK
+
+Протокол: вход, ожидаемое и фактическое значение
+
+tests.test_controls.ControlTests.test_audit_and_restoration
+  Вход: Три дефекта: ошибки до, нет после; восстановление
+  Ожидается: [True, True, True, True]
+  Фактически: [True, True, True, True]
+
+tests.test_controls.ControlTests.test_complete_utf8_export
+  Вход: 8 карточек + 8 трасс + кириллица
+  Ожидается: [8, 8, True]
+  Фактически: [8, 8, True]
+
+tests.test_controls.ControlTests.test_conflict
+  Вход: Противоречащие эффекты одного шага
+  Ожидается: True
+  Фактически: True
+
+tests.test_controls.ControlTests.test_detection_no_block
+  Вход: C01 журналирование
+  Ожидается: 'confirmed'
+  Фактически: 'confirmed'
+
+tests.test_controls.ControlTests.test_fixture_summary
+  Вход: Учебная сводка до/после
+  Ожидается: {'before': {'confirmed': 4, 'unknown': 2, 'blocked': 2}, 'after': {'confirmed': 1, 'unknown': 2, 'blocked': 5}}
+  Фактически: {'before': {'confirmed': 4, 'unknown': 2, 'blocked': 2}, 'after': {'confirmed': 1, 'unknown': 2, 'blocked': 5}}
+
+tests.test_controls.ControlTests.test_limit_no_block
+  Вход: Ограничение меняет последствие, не статус
+  Ожидается: ['confirmed', 'Раскрытие одного поля']
+  Фактически: ['confirmed', 'Раскрытие одного поля']
+
+tests.test_controls.ControlTests.test_other_scenario
+  Вход: Мера другого сценария
+  Ожидается: 'confirmed'
+  Фактически: 'confirmed'
+
+tests.test_controls.ControlTests.test_planned_no_effect
+  Вход: C01 planned
+  Ожидается: 'confirmed'
+  Фактически: 'confirmed'
+
+tests.test_controls.ControlTests.test_preserve_legal_access
+  Вход: Собственная и чужая запись после исправления
+  Ожидается: [200, 403]
+  Фактически: [200, 403]
+
+tests.test_controls.ControlTests.test_recovery_no_block
+  Вход: C01 восстановление
+  Ожидается: 'confirmed'
+  Фактически: 'confirmed'
+
+tests.test_controls.ControlTests.test_shared_question_deduplicated
+  Вход: E01 в нескольких сценариях — одна задача
+  Ожидается: 1
+  Фактически: 1
+
+tests.test_controls.ControlTests.test_step_scope
+  Вход: Один факт в двух шагах; эффект только T01
+  Ожидается: [False, True]
+  Фактически: [False, True]
+
+tests.test_controls.ControlTests.test_unknown_task
+  Вход: S02 unknown и задача проверки E04
+  Ожидается: True
+  Фактически: True
+
+tests.test_controls.ControlTests.test_verified_prevent
+  Вход: C01 verified prevent
+  Ожидается: 'blocked'
+  Фактически: 'blocked'
+
+tests.test_controls.ControlTests.test_verified_protocol_replays
+  Вход: 8 проверок C01–C04
+  Ожидается: [True, True, True, True, True, True, True, True]
+  Фактически: [True, True, True, True, True, True, True, True]
+
+tests.test_engine.EngineTests.test_alternative
+  Вход: C01 закрывает основной API, мобильный неизвестен
+  Ожидается: ['blocked', 'unknown']
+  Фактически: ['blocked', 'unknown']
+
+tests.test_engine.EngineTests.test_bad_engine_input
+  Вход: Профиль без capabilities
+  Ожидается: True
+  Фактически: True
+
+tests.test_engine.EngineTests.test_confirmed
+  Вход: S02: сессия + API + слабость
+  Ожидается: 'confirmed'
+  Фактически: 'confirmed'
+
+tests.test_engine.EngineTests.test_false
+  Вход: S02 E04=false
+  Ожидается: 'blocked'
+  Фактически: 'blocked'
+
+tests.test_engine.EngineTests.test_grant_next_step
+  Вход: S03 выдаёт support_session следующему шагу
+  Ожидается: ['confirmed', True]
+  Фактически: ['confirmed', True]
+
+tests.test_engine.EngineTests.test_immutable
+  Вход: Полный анализ не изменяет вход
+  Ожидается: структура; SHA-256=3d2fa068668dd57104f61ab7a18a9e7f638a5ee2afa20fb0b290c40fd267fd0f
+  Фактически: структура; SHA-256=3d2fa068668dd57104f61ab7a18a9e7f638a5ee2afa20fb0b290c40fd267fd0f
+
+tests.test_engine.EngineTests.test_missing_capability
+  Вход: S02 без сессии
+  Ожидается: 'blocked'
+  Фактически: 'blocked'
+
+tests.test_engine.EngineTests.test_possible_right_not_guaranteed
+  Вход: Неизвестный вход выдаёт только возможную сессию
+  Ожидается: ['unknown', False, True]
+  Фактически: ['unknown', False, True]
+
+tests.test_engine.EngineTests.test_priority_matrix
+  Вход: Полная матрица приоритетов
+  Ожидается: ['срочные меры', 'срочная проверка', 'соразмерные меры', 'плановая проверка', 'контроль барьера', 'контроль барьера']
+  Фактически: ['срочные меры', 'срочная проверка', 'соразмерные меры', 'плановая проверка', 'контроль барьера', 'контроль барьера']
+
+tests.test_engine.EngineTests.test_repeatable
+  Вход: Два анализа тех же данных
+  Ожидается: структура; SHA-256=5f82ae351f2a9e00c961be088270f71fabafa1a8301b7b1114919a161f616268
+  Фактически: структура; SHA-256=5f82ae351f2a9e00c961be088270f71fabafa1a8301b7b1114919a161f616268
+
+tests.test_engine.EngineTests.test_technical
+  Вход: S07 технический источник, capabilities=[]
+  Ожидается: 'confirmed'
+  Фактически: 'confirmed'
+
+tests.test_engine.EngineTests.test_unknown
+  Вход: S02 E04=null
+  Ожидается: 'unknown'
+  Фактически: 'unknown'
+
+tests.test_engine.EngineTests.test_unknown_before_false
+  Вход: S03: неизвестный вход, ложное право обслуживания
+  Ожидается: 'blocked'
+  Фактически: 'blocked'
+
+tests.test_validation.ValidationTests.test_bad_json
+  Вход: Повреждённый JSON
+  Ожидается: True
+  Фактически: True
+
+tests.test_validation.ValidationTests.test_bad_structure
+  Вход: Повреждённые вложенные структуры без traceback
+  Ожидается: True
+  Фактически: True
+
+tests.test_validation.ValidationTests.test_duplicate
+  Вход: Дубликат P01
+  Ожидается: True
+  Фактически: True
+
+tests.test_validation.ValidationTests.test_empty_basis
+  Вход: Пустое основание E01
+  Ожидается: True
+  Фактически: True
+
+tests.test_validation.ValidationTests.test_input_exit_no_export
+  Вход: Отсутствующий вход — код 2
+  Ожидается: 2
+  Фактически: 2
+
+tests.test_validation.ValidationTests.test_input_exit_no_export
+  Вход: Успешная модель не экспортирована
+  Ожидается: False
+  Фактически: False
+
+tests.test_validation.ValidationTests.test_integer_bool
+  Вход: Число 0 вместо bool
+  Ожидается: True
+  Фактически: True
+
+tests.test_validation.ValidationTests.test_integer_bool
+  Вход: Число 1 вместо bool
+  Ожидается: True
+  Фактически: True
+
+tests.test_validation.ValidationTests.test_missing_asset
+  Вход: Ссылка на MISSING
+  Ожидается: True
+  Фактически: True
+
+tests.test_validation.ValidationTests.test_missing_field
+  Вход: actors P01 без role
+  Ожидается: True
+  Фактически: True
+
+tests.test_validation.ValidationTests.test_missing_file
+  Вход: Нет system.json
+  Ожидается: True
+  Фактически: True
+
+tests.test_validation.ValidationTests.test_string_bool
+  Вход: Строка false
+  Ожидается: True
+  Фактически: True
+
+tests.test_validation.ValidationTests.test_technical_actor_contradiction
+  Вход: У технического отказа назначен человек
+  Ожидается: True
+  Фактически: True
+
+tests.test_validation.ValidationTests.test_unknown_condition
+  Вход: Ссылка на неизвестное условие
+  Ожидается: True
+  Фактически: True
+
+tests.test_validation.ValidationTests.test_valid
+  Вход: Исходный набор
+  Ожидается: []
+  Фактически: []
+
+tests.test_validation.ValidationTests.test_verified_without_protocol
+  Вход: verified без протокола
+  Ожидается: True
+  Фактически: True
+
+tests.test_validation.ValidationTests.test_write_exit
+  Вход: Запись запрещена — код 3
+  Ожидается: 3
+  Фактически: 3

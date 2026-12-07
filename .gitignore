@@ -1,0 +1,20 @@
+# Local document rendering and inspection outputs
+/analysis/
+
+# Office temporary lock files
+~$*
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Duplicate console capture; the full protocol is reports/tests.txt
+/threat_lab/reports/test_run_console.txt

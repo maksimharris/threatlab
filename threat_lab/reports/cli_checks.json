@@ -1,0 +1,61 @@
+[
+  {
+    "mode": "validate",
+    "code": 0,
+    "expected": 0,
+    "traceback": false
+  },
+  {
+    "mode": "actors",
+    "code": 0,
+    "expected": 0,
+    "traceback": false
+  },
+  {
+    "mode": "scenarios",
+    "code": 0,
+    "expected": 0,
+    "traceback": false
+  },
+  {
+    "mode": "controls",
+    "code": 0,
+    "expected": 0,
+    "traceback": false
+  },
+  {
+    "mode": "audit",
+    "code": 0,
+    "expected": 0,
+    "traceback": false
+  },
+  {
+    "mode": "report",
+    "code": 0,
+    "expected": 0,
+    "traceback": false
+  },
+  {
+    "mode": "all",
+    "code": 0,
+    "expected": 0,
+    "traceback": false
+  },
+  {
+    "mode": "invalid",
+    "code": 2,
+    "expected": 2,
+    "traceback": false
+  },
+  {
+    "mode": "copied_data_demo",
+    "code": 0,
+    "expected": 0,
+    "S02": "unknown"
+  },
+  {
+    "mode": "external_working_directory",
+    "code": 0,
+    "expected": 0
+  }
+]

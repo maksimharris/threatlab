@@ -1,0 +1,187 @@
+{
+  "version": "1.0.0",
+  "input_sha256": {
+    "system.json": "c20a0e3756c5476d55f1564c9bdb21860ff0f6341b84c9c3c49e91fc714bc158",
+    "actors.json": "ecfcc588ffc07f6bca087ce1faa47c4a60d5ba69d5621a7c6c1fae751c6207dc",
+    "evidence.json": "50a2f628ed03187cc17b7afdb104c2eb0f29b4be37f8d4e15610338ff0aef81f",
+    "scenarios.json": "13ff388539fd46c71942d7766fe06bb77fe12343a603a7c21ac2d45fdcad9678",
+    "controls.json": "0fef3a003361fffa4ccdce035eff46e8e7f556f81bfe73bec5cf98a0f215858b",
+    "sources.json": "18cd91e0a94e05ff7df5ac04350df5a391f4f505edabae488f418093e1834228"
+  },
+  "scenario_id": "S03",
+  "before": {
+    "status": "confirmed",
+    "trace": [
+      {
+        "step_id": "T01",
+        "action": "Войти через шлюз поддержки",
+        "status": "confirmed",
+        "reason": "Все обязательные условия и возможности подтверждены в учебном наборе.",
+        "conditions": [
+          {
+            "id": "E05",
+            "value": true,
+            "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+            "checked_at": "2026-12-08",
+            "scope": "Орбита 1.0.0; Запись бывшего подрядчика ещё действует",
+            "owner": "Куратор договора",
+            "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+            "due_date": "2026-12-15",
+            "criterion": "Протокол с областью, датой и однозначным true/false",
+            "meaning": "Запись бывшего подрядчика ещё действует"
+          }
+        ],
+        "requires": [
+          "support_credential"
+        ],
+        "guaranteed_before": [
+          "support_credential"
+        ],
+        "possible_before": [
+          "support_credential"
+        ],
+        "guaranteed_after": [
+          "support_credential",
+          "support_session"
+        ],
+        "possible_after": [
+          "support_credential",
+          "support_session"
+        ]
+      },
+      {
+        "step_id": "T02",
+        "action": "Выполнить опасную сервисную операцию",
+        "status": "confirmed",
+        "reason": "Все обязательные условия и возможности подтверждены в учебном наборе.",
+        "conditions": [
+          {
+            "id": "E06",
+            "value": true,
+            "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+            "checked_at": "2026-12-08",
+            "scope": "Орбита 1.0.0; Учётная запись поддержки допускает обслуживание",
+            "owner": "Администратор",
+            "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+            "due_date": "2026-12-15",
+            "criterion": "Протокол с областью, датой и однозначным true/false",
+            "meaning": "Учётная запись поддержки допускает обслуживание"
+          }
+        ],
+        "requires": [
+          "support_session"
+        ],
+        "guaranteed_before": [
+          "support_credential",
+          "support_session"
+        ],
+        "possible_before": [
+          "support_credential",
+          "support_session"
+        ],
+        "guaranteed_after": [
+          "service_stop",
+          "support_credential",
+          "support_session"
+        ],
+        "possible_after": [
+          "service_stop",
+          "support_credential",
+          "support_session"
+        ]
+      }
+    ],
+    "guaranteed_capabilities": [
+      "service_stop",
+      "support_credential",
+      "support_session"
+    ],
+    "possible_capabilities": [
+      "service_stop",
+      "support_credential",
+      "support_session"
+    ]
+  },
+  "after": {
+    "status": "blocked",
+    "trace": [
+      {
+        "step_id": "T01",
+        "action": "Войти через шлюз поддержки",
+        "status": "blocked",
+        "reason": "Нет обязательных возможностей: []; ложные условия: ['E05'].",
+        "conditions": [
+          {
+            "id": "E05",
+            "value": false,
+            "basis": "Явно заданное условие учебного макета, не результат обследования реального портала. Проверенная учебная мера C02: Учебный протокол: revoked → deny, active → allow; programs/control_checks.py.",
+            "checked_at": "2026-12-08",
+            "scope": "Орбита 1.0.0; Запись бывшего подрядчика ещё действует",
+            "owner": "Куратор договора",
+            "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+            "due_date": "2026-12-15",
+            "criterion": "Протокол с областью, датой и однозначным true/false",
+            "meaning": "Запись бывшего подрядчика ещё действует",
+            "original_value": true
+          }
+        ],
+        "requires": [
+          "support_credential"
+        ],
+        "guaranteed_before": [
+          "support_credential"
+        ],
+        "possible_before": [
+          "support_credential"
+        ],
+        "guaranteed_after": [
+          "support_credential"
+        ],
+        "possible_after": [
+          "support_credential"
+        ]
+      },
+      {
+        "step_id": "T02",
+        "action": "Выполнить опасную сервисную операцию",
+        "status": "blocked",
+        "reason": "Нет обязательных возможностей: ['support_session']; ложные условия: [].",
+        "conditions": [
+          {
+            "id": "E06",
+            "value": true,
+            "basis": "Явно заданное условие учебного макета, не результат обследования реального портала.",
+            "checked_at": "2026-12-08",
+            "scope": "Орбита 1.0.0; Учётная запись поддержки допускает обслуживание",
+            "owner": "Администратор",
+            "verification": "Изолированная проверка в тестовом контуре; сохранить запрос, ожидаемый и фактический ответ",
+            "due_date": "2026-12-15",
+            "criterion": "Протокол с областью, датой и однозначным true/false",
+            "meaning": "Учётная запись поддержки допускает обслуживание"
+          }
+        ],
+        "requires": [
+          "support_session"
+        ],
+        "guaranteed_before": [
+          "support_credential"
+        ],
+        "possible_before": [
+          "support_credential"
+        ],
+        "guaranteed_after": [
+          "support_credential"
+        ],
+        "possible_after": [
+          "support_credential"
+        ]
+      }
+    ],
+    "guaranteed_capabilities": [
+      "support_credential"
+    ],
+    "possible_capabilities": [
+      "support_credential"
+    ]
+  }
+}
