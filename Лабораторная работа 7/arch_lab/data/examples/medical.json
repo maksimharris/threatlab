@@ -1,0 +1,83 @@
+{
+  "id": "CASE-MEDICAL",
+  "name": "Медицинский портал",
+  "version": 1,
+  "purpose": "Запись пациентов",
+  "constraints": "Вымышленный учебный объект; реальные ПДн не используются",
+  "owner": "Руководитель ИТ",
+  "answers": {
+    "purpose": "Запись пациентов",
+    "users": "Покупатели, оператор, администратор",
+    "hosting": "IaaS",
+    "public": true,
+    "data": "Медицинские сведения",
+    "database": true,
+    "remote_admin": true,
+    "admin_source": "Управляемое устройство администратора",
+    "mfa": true,
+    "admin_targets": "API и БД через bastion",
+    "contractor": false,
+    "revoke": "Временная роль, отзыв после заявки",
+    "tenant_owner": "Руководитель ИТ",
+    "uploads": false,
+    "sensitive": true,
+    "readers": "Покупатель — свой заказ; оператор — доставка",
+    "retention": "30 дней в учебном наборе; подтвердить перед внедрением",
+    "integration": false,
+    "secret_owner": "Владелец платёжной интеграции",
+    "tls": true,
+    "tls_end": "WAF; повторный TLS к API",
+    "updates": "Администратор IaaS и разработчик приложения",
+    "logging": true,
+    "log_readers": "Дежурный ИБ без секретов",
+    "backup": true,
+    "backup_delete": "Отдельная роль резервирования",
+    "rpo": 5,
+    "rto": 30,
+    "restored": null,
+    "own_auth": true,
+    "parameterized": true,
+    "ddos": true,
+    "inline_ips": false
+  },
+  "inactive_answers": {},
+  "nodes": [],
+  "connections": [],
+  "permissions": [],
+  "assets": [
+    {
+      "id": "A02",
+      "name": "Медицинские сведения",
+      "owner": "Владелец процесса",
+      "value": "Критично для услуги",
+      "category": "personal",
+      "properties": [
+        "C",
+        "I",
+        "A"
+      ],
+      "storage": "database",
+      "readers": "Покупатель — свой заказ; оператор — доставка",
+      "retention": "30 дней в учебном наборе; подтвердить перед внедрением",
+      "consequence": "Раскрытие или недоступность процесса"
+    }
+  ],
+  "identities": [
+    {
+      "id": "service-api",
+      "role": "Минимальная роль приложения",
+      "scope": "own",
+      "can_delete_backup": false,
+      "db_privileges": [
+        "read",
+        "write"
+      ]
+    }
+  ],
+  "decisions": [],
+  "history": [],
+  "versions": {},
+  "stale": true,
+  "stage": "draft",
+  "rejections": []
+}

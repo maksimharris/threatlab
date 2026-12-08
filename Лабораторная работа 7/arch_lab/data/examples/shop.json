@@ -1,0 +1,162 @@
+{
+  "id": "ORB-SHOP",
+  "name": "Магазин «Орбита»",
+  "version": 1,
+  "purpose": "Каталог, заказ и доставка",
+  "constraints": "Вымышленный учебный объект; реальные ПДн не используются",
+  "owner": "Руководитель ИТ",
+  "answers": {
+    "purpose": "Каталог, заказ и доставка",
+    "users": "Покупатели, оператор, администратор",
+    "hosting": "IaaS",
+    "public": true,
+    "data": "Заказы, адреса доставки и платёжные токены",
+    "database": true,
+    "remote_admin": true,
+    "admin_source": "Управляемое устройство администратора",
+    "mfa": true,
+    "admin_targets": "API и БД через bastion",
+    "contractor": true,
+    "revoke": "Временная роль, отзыв после заявки",
+    "tenant_owner": "Руководитель ИТ",
+    "uploads": false,
+    "sensitive": true,
+    "readers": "Покупатель — свой заказ; оператор — доставка",
+    "retention": "30 дней в учебном наборе; подтвердить перед внедрением",
+    "integration": true,
+    "secret_owner": "Владелец платёжной интеграции",
+    "tls": true,
+    "tls_end": "WAF; повторный TLS к API",
+    "updates": "Администратор IaaS и разработчик приложения",
+    "logging": true,
+    "log_readers": "Дежурный ИБ без секретов",
+    "backup": true,
+    "backup_delete": "Отдельная роль резервирования",
+    "rpo": 15,
+    "rto": 60,
+    "restored": null,
+    "own_auth": true,
+    "parameterized": true,
+    "ddos": true,
+    "inline_ips": false
+  },
+  "inactive_answers": {},
+  "nodes": [],
+  "connections": [],
+  "permissions": [],
+  "assets": [
+    {
+      "id": "A02",
+      "name": "Заказы, адреса доставки и платёжные токены",
+      "owner": "Владелец процесса",
+      "value": "Критично для услуги",
+      "category": "personal",
+      "properties": [
+        "C",
+        "I",
+        "A"
+      ],
+      "storage": "database",
+      "readers": "Покупатель — свой заказ; оператор — доставка",
+      "retention": "30 дней в учебном наборе; подтвердить перед внедрением",
+      "consequence": "Раскрытие или недоступность процесса"
+    },
+    {
+      "id": "A01",
+      "name": "Публичный каталог",
+      "owner": "Владелец процесса",
+      "value": "Обеспечение заказа и непрерывности",
+      "category": "public",
+      "properties": [
+        "I",
+        "A"
+      ],
+      "storage": "api",
+      "readers": "Любой посетитель",
+      "retention": "До замены публикации",
+      "consequence": "Подмена цены или описания"
+    },
+    {
+      "id": "A03",
+      "name": "Платёжный токен",
+      "owner": "Владелец процесса",
+      "value": "Обеспечение заказа и непрерывности",
+      "category": "restricted",
+      "properties": [
+        "C",
+        "I",
+        "A"
+      ],
+      "storage": "secrets",
+      "readers": "Только платёжная интеграция",
+      "retention": "До завершения платежа и отзыва",
+      "consequence": "Злоупотребление интеграцией"
+    },
+    {
+      "id": "A04",
+      "name": "Журнал действий",
+      "owner": "Владелец процесса",
+      "value": "Обеспечение заказа и непрерывности",
+      "category": "restricted",
+      "properties": [
+        "C",
+        "I",
+        "A"
+      ],
+      "storage": "siem",
+      "readers": "Дежурный ИБ",
+      "retention": "90 дней — учебное допущение",
+      "consequence": "Потеря прослеживаемости"
+    },
+    {
+      "id": "A05",
+      "name": "Конфигурация и секреты",
+      "owner": "Владелец процесса",
+      "value": "Обеспечение заказа и непрерывности",
+      "category": "secret",
+      "properties": [
+        "C",
+        "I",
+        "A"
+      ],
+      "storage": "secrets",
+      "readers": "Сервисная роль и выделенный администратор",
+      "retention": "До ротации",
+      "consequence": "Захват приложения"
+    },
+    {
+      "id": "A06",
+      "name": "Резервная копия",
+      "owner": "Владелец процесса",
+      "value": "Обеспечение заказа и непрерывности",
+      "category": "personal",
+      "properties": [
+        "C",
+        "I",
+        "A"
+      ],
+      "storage": "backup",
+      "readers": "Отдельная роль восстановления",
+      "retention": "7 дней — учебное допущение",
+      "consequence": "Раскрытие архива либо потеря восстановления"
+    }
+  ],
+  "identities": [
+    {
+      "id": "service-api",
+      "role": "Минимальная роль приложения",
+      "scope": "own",
+      "can_delete_backup": false,
+      "db_privileges": [
+        "read",
+        "write"
+      ]
+    }
+  ],
+  "decisions": [],
+  "history": [],
+  "versions": {},
+  "stale": true,
+  "stage": "draft",
+  "rejections": []
+}

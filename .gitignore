@@ -1,5 +1,6 @@
 # Local document rendering and inspection outputs
 /analysis/
+**/analysis/
 
 # Office temporary lock files
 ~$*

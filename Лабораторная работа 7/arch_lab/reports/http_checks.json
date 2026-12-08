@@ -1,0 +1,142 @@
+[
+  {
+    "case": "Ручное размещение",
+    "expected": 200,
+    "actual": 200,
+    "passed": true
+  },
+  {
+    "case": "Замечание публичной БД",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case": "Отдельное предложение",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case": "Принятие одного элемента",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case": "Версии draft/proposed",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case": "Нет сетевого и чужого объектного права",
+    "expected": {
+      "network_allowed": false,
+      "own_object": false
+    },
+    "actual": {
+      "network_allowed": false,
+      "own_object": false
+    },
+    "passed": true
+  },
+  {
+    "case": "Неактивная ветка MFA",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case": "Удаление зависимых связей",
+    "expected": false,
+    "actual": false,
+    "passed": true
+  },
+  {
+    "case": "Сохранение на сервере",
+    "expected": 200,
+    "actual": 200,
+    "passed": true
+  },
+  {
+    "case": "Повторное открытие",
+    "expected": {
+      "purpose": "Каталог, заказ и доставка",
+      "users": "Покупатели, оператор, администратор",
+      "hosting": "IaaS",
+      "public": true,
+      "data": "Заказы, адреса доставки и платёжные токены",
+      "database": true,
+      "remote_admin": false,
+      "contractor": true,
+      "revoke": "Временная роль, отзыв после заявки",
+      "tenant_owner": "Руководитель ИТ",
+      "uploads": false,
+      "sensitive": true,
+      "readers": "Покупатель — свой заказ; оператор — доставка",
+      "retention": "30 дней в учебном наборе; подтвердить перед внедрением",
+      "integration": true,
+      "secret_owner": "Владелец платёжной интеграции",
+      "tls": true,
+      "tls_end": "WAF; повторный TLS к API",
+      "updates": "Администратор IaaS и разработчик приложения",
+      "logging": true,
+      "log_readers": "Дежурный ИБ без секретов",
+      "backup": true,
+      "backup_delete": "Отдельная роль резервирования",
+      "rpo": 15,
+      "rto": 60,
+      "restored": null,
+      "own_auth": true,
+      "parameterized": true,
+      "ddos": true,
+      "inline_ips": false
+    },
+    "actual": {
+      "purpose": "Каталог, заказ и доставка",
+      "users": "Покупатели, оператор, администратор",
+      "hosting": "IaaS",
+      "public": true,
+      "data": "Заказы, адреса доставки и платёжные токены",
+      "database": true,
+      "remote_admin": false,
+      "contractor": true,
+      "revoke": "Временная роль, отзыв после заявки",
+      "tenant_owner": "Руководитель ИТ",
+      "uploads": false,
+      "sensitive": true,
+      "readers": "Покупатель — свой заказ; оператор — доставка",
+      "retention": "30 дней в учебном наборе; подтвердить перед внедрением",
+      "integration": true,
+      "secret_owner": "Владелец платёжной интеграции",
+      "tls": true,
+      "tls_end": "WAF; повторный TLS к API",
+      "updates": "Администратор IaaS и разработчик приложения",
+      "logging": true,
+      "log_readers": "Дежурный ИБ без секретов",
+      "backup": true,
+      "backup_delete": "Отдельная роль резервирования",
+      "rpo": 15,
+      "rto": 60,
+      "restored": null,
+      "own_auth": true,
+      "parameterized": true,
+      "ddos": true,
+      "inline_ips": false
+    },
+    "passed": true
+  },
+  {
+    "case": "Автономные HTML/SVG/JSON",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case": "Ошибочный импорт не сохранён",
+    "expected": 400,
+    "actual": 400,
+    "passed": true
+  }
+]

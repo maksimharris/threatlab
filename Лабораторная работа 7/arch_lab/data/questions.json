@@ -1,0 +1,457 @@
+[
+  {
+    "id": "purpose",
+    "label": "Назначение проекта",
+    "type": "text",
+    "when": null,
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "R17"
+    ]
+  },
+  {
+    "id": "users",
+    "label": "Кто пользуется системой",
+    "type": "text",
+    "when": null,
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06"
+    ]
+  },
+  {
+    "id": "hosting",
+    "label": "Размещение",
+    "type": "choice",
+    "when": null,
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R06",
+      "R07",
+      "R15"
+    ]
+  },
+  {
+    "id": "public",
+    "label": "Есть публичный вход",
+    "type": "bool",
+    "when": null,
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R02",
+      "R03",
+      "R05",
+      "R06"
+    ]
+  },
+  {
+    "id": "data",
+    "label": "Какие данные обрабатываются",
+    "type": "text",
+    "when": null,
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06"
+    ]
+  },
+  {
+    "id": "database",
+    "label": "Нужно собственное хранилище БД",
+    "type": "bool",
+    "when": null,
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06",
+      "R07"
+    ]
+  },
+  {
+    "id": "remote_admin",
+    "label": "Удалённое администрирование",
+    "type": "bool",
+    "when": null,
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06",
+      "R08",
+      "R09",
+      "R17"
+    ]
+  },
+  {
+    "id": "admin_source",
+    "label": "Откуда входит администратор",
+    "type": "text",
+    "when": "remote_admin",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R08",
+      "R09"
+    ]
+  },
+  {
+    "id": "mfa",
+    "label": "Есть MFA для администратора",
+    "type": "bool",
+    "when": "remote_admin",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R08",
+      "R09",
+      "R17"
+    ]
+  },
+  {
+    "id": "admin_targets",
+    "label": "Какие узлы администрируются",
+    "type": "text",
+    "when": "remote_admin",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06"
+    ]
+  },
+  {
+    "id": "contractor",
+    "label": "Есть подрядчик",
+    "type": "bool",
+    "when": null,
+    "critical": false,
+    "required": false,
+    "affects": [
+      "R01",
+      "R06"
+    ]
+  },
+  {
+    "id": "revoke",
+    "label": "Как и когда отзывается доступ",
+    "type": "text",
+    "when": "contractor",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06"
+    ]
+  },
+  {
+    "id": "tenant_owner",
+    "label": "Кто владелец облачного аккаунта",
+    "type": "text",
+    "when": "cloud",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06"
+    ]
+  },
+  {
+    "id": "public_links",
+    "label": "Разрешены публичные ссылки SaaS",
+    "type": "bool",
+    "when": "saas",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06"
+    ]
+  },
+  {
+    "id": "export_saas",
+    "label": "Как выгрузить данные поставщика",
+    "type": "text",
+    "when": "saas",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06"
+    ]
+  },
+  {
+    "id": "uploads",
+    "label": "Есть загрузка файлов",
+    "type": "bool",
+    "when": null,
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06",
+      "R16"
+    ]
+  },
+  {
+    "id": "processor",
+    "label": "Изоляция и права обработчика",
+    "type": "text",
+    "when": "uploads",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R16"
+    ]
+  },
+  {
+    "id": "sensitive",
+    "label": "Есть чувствительные данные",
+    "type": "bool",
+    "when": null,
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06",
+      "R10"
+    ]
+  },
+  {
+    "id": "readers",
+    "label": "Кто читает данные",
+    "type": "text",
+    "when": "sensitive",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06"
+    ]
+  },
+  {
+    "id": "retention",
+    "label": "Срок хранения",
+    "type": "text",
+    "when": "sensitive",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06"
+    ]
+  },
+  {
+    "id": "integration",
+    "label": "Есть внешняя интеграция",
+    "type": "bool",
+    "when": null,
+    "critical": false,
+    "required": false,
+    "affects": [
+      "R01",
+      "R06",
+      "R14"
+    ]
+  },
+  {
+    "id": "secret_owner",
+    "label": "Кто управляет секретом интеграции",
+    "type": "text",
+    "when": "integration",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R14"
+    ]
+  },
+  {
+    "id": "tls",
+    "label": "Все чувствительные участки защищены TLS",
+    "type": "bool",
+    "when": "public",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R04",
+      "R05"
+    ]
+  },
+  {
+    "id": "tls_end",
+    "label": "Где завершается TLS",
+    "type": "text",
+    "when": "public",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R04",
+      "R05"
+    ]
+  },
+  {
+    "id": "updates",
+    "label": "Кто обновляет компоненты",
+    "type": "text",
+    "when": null,
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06"
+    ]
+  },
+  {
+    "id": "logging",
+    "label": "Есть сбор журналов",
+    "type": "bool",
+    "when": null,
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06",
+      "R12"
+    ]
+  },
+  {
+    "id": "log_readers",
+    "label": "Кто видит журналы",
+    "type": "text",
+    "when": "logging",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06"
+    ]
+  },
+  {
+    "id": "backup",
+    "label": "Нужны копии",
+    "type": "bool",
+    "when": null,
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R01",
+      "R06",
+      "R15"
+    ]
+  },
+  {
+    "id": "backup_delete",
+    "label": "Кто удаляет копии",
+    "type": "text",
+    "when": "backup",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R15"
+    ]
+  },
+  {
+    "id": "rpo",
+    "label": "Целевой RPO, минут",
+    "type": "number",
+    "when": "backup",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R15"
+    ]
+  },
+  {
+    "id": "rto",
+    "label": "Целевой RTO, минут",
+    "type": "number",
+    "when": "backup",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R15"
+    ]
+  },
+  {
+    "id": "restored",
+    "label": "Восстановление бизнес-операции проверено",
+    "type": "bool",
+    "when": "backup",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R15"
+    ]
+  },
+  {
+    "id": "own_auth",
+    "label": "Включена объектная авторизация",
+    "type": "bool",
+    "when": "database",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R06"
+    ]
+  },
+  {
+    "id": "parameterized",
+    "label": "SQL параметризован",
+    "type": "bool",
+    "when": "database",
+    "critical": true,
+    "required": true,
+    "affects": [
+      "R07"
+    ]
+  },
+  {
+    "id": "ddos",
+    "label": "Требуется защита внешнего канала",
+    "type": "bool",
+    "when": "public",
+    "critical": false,
+    "required": false,
+    "affects": [
+      "R01",
+      "R06",
+      "R13"
+    ]
+  },
+  {
+    "id": "inline_ips",
+    "label": "Нужна inline-блокировка IPS",
+    "type": "bool",
+    "when": null,
+    "critical": false,
+    "required": false,
+    "affects": [
+      "R01",
+      "R06",
+      "R11"
+    ]
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "E01",
+    "change": "Публичный proxy захвачен",
+    "results": {
+      "waf": true,
+      "api": false,
+      "database": false,
+      "backup": false
+    },
+    "explanation": "Прямые БД/копии закрыты; разрешённый путь к API через WAF сохраняется. API ограничивает scope=own."
+  },
+  {
+    "id": "E02",
+    "change": "WAF отключён, parameterized=true",
+    "result": "SQL-параметризация сохраняет разделение команды и данных; WAF не является её основанием",
+    "parameterized": true,
+    "measured": {
+      "waf": false,
+      "parameterized": true,
+      "injection_rows": 0,
+      "legal_rows": 1
+    }
+  },
+  {
+    "id": "E03",
+    "change": "SIEM alert=true; reaction=false",
+    "alert": true,
+    "blocked": false,
+    "explanation": "Оповещение не изменяет сетевую политику без реакции"
+  },
+  {
+    "id": "E04",
+    "change": "Из unknown в измеренное восстановление",
+    "before": {
+      "status": "unknown",
+      "reason": "Не хватает временных измерений"
+    },
+    "after": {
+      "status": "reachable",
+      "loss_minutes": 10.0,
+      "total_outage_minutes": 45.0,
+      "restore_minutes": 35.0
+    },
+    "business_check": "Своя запись читается после возврата сервиса",
+    "legal_operation": true,
+    "restored_rows": [
+      [
+        "order-42"
+      ]
+    ],
+    "time_basis": "Синтетические контрольные временные отметки, не замер действующей инфраструктуры"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "title": "OWASP Threat Modeling",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+    "accessed": "2026-12-08",
+    "application": "Модель, активы, границы; ответы 13–16, 25"
+  },
+  {
+    "title": "Microsoft Shared Responsibility",
+    "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility",
+    "accessed": "2026-12-08",
+    "application": "Ответы 9–12; обязанности клиента и поставщика"
+  },
+  {
+    "title": "C4 Diagrams",
+    "url": "https://c4model.com/diagrams",
+    "accessed": "2026-12-08",
+    "application": "Ответы 15,25; раздельные представления"
+  },
+  {
+    "title": "OWASP SQL Injection Prevention",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+    "accessed": "2026-12-08",
+    "application": "Ответ 20; параметризация и минимум прав"
+  },
+  {
+    "title": "Netfilter Using iptables",
+    "url": "https://netfilter.org/documentation/HOWTO/packet-filtering-HOWTO-7.html",
+    "accessed": "2026-12-08",
+    "application": "Ответ 1; правила и запрет по умолчанию; историческое руководство, не инструкция установки"
+  },
+  {
+    "title": "AWS WAF and Shield",
+    "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+    "accessed": "2026-12-08",
+    "application": "Ответы 2,6; видимость и границы средств"
+  },
+  {
+    "title": "Suricata overview",
+    "url": "https://docs.suricata.io/en/latest/what-is-suricata.html",
+    "accessed": "2026-12-08",
+    "application": "Ответы 3,4; IDS и inline IPS"
+  },
+  {
+    "title": "Microsoft Sentinel overview",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview",
+    "accessed": "2026-12-08",
+    "application": "Ответ 5; сбор и корреляция"
+  },
+  {
+    "title": "OpenVPN How-To",
+    "url": "https://openvpn.net/community-docs/how-to/",
+    "accessed": "2026-12-08",
+    "application": "Ответ 7; аутентификация, маршруты и отзыв"
+  },
+  {
+    "title": "Azure Bastion overview",
+    "url": "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview",
+    "accessed": "2026-12-08",
+    "application": "Ответ 8; управляемый административный доступ"
+  },
+  {
+    "title": "Kubernetes Security",
+    "url": "https://kubernetes.io/docs/concepts/security/",
+    "accessed": "2026-12-08",
+    "application": "Ответы 19,21; изоляция нагрузки"
+  }
+]

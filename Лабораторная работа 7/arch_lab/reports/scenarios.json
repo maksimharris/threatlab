@@ -1,0 +1,140 @@
+[
+  {
+    "id": "S01",
+    "title": "Частичный проект",
+    "input": "Орбита; версия 1",
+    "actions": "mfa=null → задача уточнения",
+    "expected": true,
+    "actual": true,
+    "passed": true,
+    "evidence": "Исполняется build_reports.py",
+    "rules_version": "1.0"
+  },
+  {
+    "id": "S02",
+    "title": "Удалённое управление",
+    "input": "Орбита; версия 1",
+    "actions": "remote_admin=true → VPN и bastion",
+    "expected": true,
+    "actual": true,
+    "passed": true,
+    "evidence": "Исполняется build_reports.py",
+    "rules_version": "1.0"
+  },
+  {
+    "id": "S03",
+    "title": "Изменение прежнего ответа",
+    "input": "Орбита; версия 1",
+    "actions": "Отключить ветку admin; старый ответ не используется",
+    "expected": false,
+    "actual": false,
+    "passed": true,
+    "evidence": "Исполняется build_reports.py",
+    "rules_version": "1.0"
+  },
+  {
+    "id": "S04",
+    "title": "Критичный неизвестный факт",
+    "input": "Орбита; версия 1",
+    "actions": "MFA=null → нет подтверждённого проекта",
+    "expected": "требует уточнения",
+    "actual": "требует уточнения",
+    "passed": true,
+    "evidence": "Исполняется build_reports.py",
+    "rules_version": "1.0"
+  },
+  {
+    "id": "S05",
+    "title": "Ручное размещение",
+    "input": "Орбита; версия 1",
+    "actions": "Добавить два элемента с сохраняемыми координатами; связь проверяется тестом 17",
+    "expected": 2,
+    "actual": 2,
+    "passed": true,
+    "evidence": "Исполняется build_reports.py",
+    "rules_version": "1.0"
+  },
+  {
+    "id": "S06",
+    "title": "Предложение",
+    "input": "Орбита; версия 1",
+    "actions": "Выполнить правила и объяснить включённые/исключённые средства",
+    "expected": true,
+    "actual": true,
+    "passed": true,
+    "evidence": "Исполняется build_reports.py",
+    "rules_version": "1.0"
+  },
+  {
+    "id": "S07",
+    "title": "Отклонение рекомендации",
+    "input": "Орбита; версия 1",
+    "actions": "Отклонить WAF с причиной",
+    "expected": 1,
+    "actual": 1,
+    "passed": true,
+    "evidence": "Исполняется build_reports.py",
+    "rules_version": "1.0"
+  },
+  {
+    "id": "S08",
+    "title": "Прямой доступ к БД",
+    "input": "Орбита; версия 1",
+    "actions": "Проверить точное правило; default deny",
+    "expected": false,
+    "actual": false,
+    "passed": true,
+    "evidence": "Исполняется build_reports.py",
+    "rules_version": "1.0"
+  },
+  {
+    "id": "S09",
+    "title": "Свой и чужой объект",
+    "input": "Орбита; версия 1",
+    "actions": "Объектная проверка API независимо от разрешённой сети",
+    "expected": [
+      true,
+      false
+    ],
+    "actual": [
+      true,
+      false
+    ],
+    "passed": true,
+    "evidence": "Исполняется build_reports.py",
+    "rules_version": "1.0"
+  },
+  {
+    "id": "S10",
+    "title": "Экспорт и импорт",
+    "input": "Орбита; версия 1",
+    "actions": "JSON roundtrip сохраняет связи и версии",
+    "expected": "da7c15f2c8cc6e6467ea045b507eee390f2c7b9985d29d218afb490340de5be3",
+    "actual": "da7c15f2c8cc6e6467ea045b507eee390f2c7b9985d29d218afb490340de5be3",
+    "passed": true,
+    "evidence": "Исполняется build_reports.py",
+    "rules_version": "1.0"
+  },
+  {
+    "id": "S11",
+    "title": "Другие кейсы",
+    "input": "Орбита; версия 1",
+    "actions": "Сравнить блог без БД и медицинский портал",
+    "expected": true,
+    "actual": true,
+    "passed": true,
+    "evidence": "Исполняется build_reports.py",
+    "rules_version": "1.0"
+  },
+  {
+    "id": "S12",
+    "title": "Законные операции",
+    "input": "Орбита; версия 1",
+    "actions": "После сегментации свой объект и сервисное соединение доступны",
+    "expected": true,
+    "actual": true,
+    "passed": true,
+    "evidence": "Исполняется build_reports.py",
+    "rules_version": "1.0"
+  }
+]

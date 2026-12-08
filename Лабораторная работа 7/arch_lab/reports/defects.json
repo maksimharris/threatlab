@@ -1,0 +1,38 @@
+[
+  {
+    "name": "unknown_node",
+    "before": [
+      {
+        "field": "connections.0.dst",
+        "message": "Неизвестная ссылка",
+        "kind": "input_error"
+      }
+    ],
+    "after": [],
+    "recalculated": "требует уточнения"
+  },
+  {
+    "name": "port_70000",
+    "before": [
+      {
+        "field": "connections.0.destination_port",
+        "message": "Порт должен быть целым 1–65535",
+        "kind": "input_error"
+      }
+    ],
+    "after": [],
+    "recalculated": "требует уточнения"
+  },
+  {
+    "name": "string_false",
+    "before": [
+      {
+        "field": "answers.public",
+        "message": "Неверный тип ответа; unknown хранится null",
+        "kind": "input_error"
+      }
+    ],
+    "after": [],
+    "recalculated": "требует уточнения"
+  }
+]

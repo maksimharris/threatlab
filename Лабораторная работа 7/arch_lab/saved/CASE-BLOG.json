@@ -1,0 +1,164 @@
+{
+  "id": "CASE-BLOG",
+  "name": "Личный блог",
+  "version": 1,
+  "purpose": "Публикация статических статей",
+  "constraints": "Вымышленный учебный объект; реальные ПДн не используются",
+  "owner": "Руководитель ИТ",
+  "answers": {
+    "purpose": "Публикация статических статей",
+    "users": "Читатели и редактор",
+    "hosting": "PaaS",
+    "public": true,
+    "data": "Публичные статьи",
+    "database": false,
+    "remote_admin": false,
+    "admin_source": "Управляемое устройство администратора",
+    "mfa": true,
+    "admin_targets": "API и БД через bastion",
+    "contractor": false,
+    "revoke": "Временная роль, отзыв после заявки",
+    "tenant_owner": "Руководитель ИТ",
+    "uploads": false,
+    "sensitive": false,
+    "readers": "Покупатель — свой заказ; оператор — доставка",
+    "retention": "30 дней в учебном наборе; подтвердить перед внедрением",
+    "integration": false,
+    "secret_owner": "Владелец платёжной интеграции",
+    "tls": true,
+    "tls_end": "WAF; повторный TLS к API",
+    "updates": "Администратор IaaS и разработчик приложения",
+    "logging": true,
+    "log_readers": "Дежурный ИБ без секретов",
+    "backup": false,
+    "backup_delete": "Отдельная роль резервирования",
+    "rpo": 15,
+    "rto": 60,
+    "restored": null,
+    "own_auth": true,
+    "parameterized": true,
+    "ddos": false,
+    "inline_ips": false
+  },
+  "inactive_answers": {},
+  "nodes": [],
+  "connections": [],
+  "permissions": [],
+  "assets": [
+    {
+      "id": "A02",
+      "name": "Публичные статьи",
+      "owner": "Владелец процесса",
+      "value": "Критично для услуги",
+      "category": "public",
+      "properties": [
+        "I",
+        "A"
+      ],
+      "storage": "api",
+      "readers": "Покупатель — свой заказ; оператор — доставка",
+      "retention": "30 дней в учебном наборе; подтвердить перед внедрением",
+      "consequence": "Раскрытие или недоступность процесса"
+    }
+  ],
+  "identities": [
+    {
+      "id": "service-api",
+      "role": "Минимальная роль приложения",
+      "scope": "own",
+      "can_delete_backup": false,
+      "db_privileges": [
+        "read",
+        "write"
+      ]
+    }
+  ],
+  "decisions": [],
+  "history": [],
+  "versions": {
+    "draft": {
+      "id": "CASE-BLOG",
+      "name": "Личный блог",
+      "version": 1,
+      "purpose": "Публикация статических статей",
+      "constraints": "Вымышленный учебный объект; реальные ПДн не используются",
+      "owner": "Руководитель ИТ",
+      "answers": {
+        "purpose": "Публикация статических статей",
+        "users": "Читатели и редактор",
+        "hosting": "PaaS",
+        "public": true,
+        "data": "Публичные статьи",
+        "database": false,
+        "remote_admin": false,
+        "admin_source": "Управляемое устройство администратора",
+        "mfa": true,
+        "admin_targets": "API и БД через bastion",
+        "contractor": false,
+        "revoke": "Временная роль, отзыв после заявки",
+        "tenant_owner": "Руководитель ИТ",
+        "uploads": false,
+        "sensitive": false,
+        "readers": "Покупатель — свой заказ; оператор — доставка",
+        "retention": "30 дней в учебном наборе; подтвердить перед внедрением",
+        "integration": false,
+        "secret_owner": "Владелец платёжной интеграции",
+        "tls": true,
+        "tls_end": "WAF; повторный TLS к API",
+        "updates": "Администратор IaaS и разработчик приложения",
+        "logging": true,
+        "log_readers": "Дежурный ИБ без секретов",
+        "backup": false,
+        "backup_delete": "Отдельная роль резервирования",
+        "rpo": 15,
+        "rto": 60,
+        "restored": null,
+        "own_auth": true,
+        "parameterized": true,
+        "ddos": false,
+        "inline_ips": false
+      },
+      "inactive_answers": {},
+      "nodes": [],
+      "connections": [],
+      "permissions": [],
+      "assets": [
+        {
+          "id": "A02",
+          "name": "Публичные статьи",
+          "owner": "Владелец процесса",
+          "value": "Критично для услуги",
+          "category": "public",
+          "properties": [
+            "I",
+            "A"
+          ],
+          "storage": "api",
+          "readers": "Покупатель — свой заказ; оператор — доставка",
+          "retention": "30 дней в учебном наборе; подтвердить перед внедрением",
+          "consequence": "Раскрытие или недоступность процесса"
+        }
+      ],
+      "identities": [
+        {
+          "id": "service-api",
+          "role": "Минимальная роль приложения",
+          "scope": "own",
+          "can_delete_backup": false,
+          "db_privileges": [
+            "read",
+            "write"
+          ]
+        }
+      ],
+      "decisions": [],
+      "history": [],
+      "stale": true,
+      "stage": "draft",
+      "rejections": []
+    }
+  },
+  "stale": true,
+  "stage": "draft",
+  "rejections": []
+}

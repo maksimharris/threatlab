@@ -1,0 +1,9 @@
+{
+  "data/cases.json": "52b6ab5add9081c6f6c2e0abaae927c6a00af49c5b68cab1efc393f69a8f92e5",
+  "data/catalog.json": "9eb993af0bc1b5fd8dda473d870705f931cffe7193b60596da26a6030a2e2de4",
+  "data/questions.json": "516a038aab0fccba632f8bf402ab3c0f4b2819a9f5bbbe2433c5091005433697",
+  "data/rules.json": "42c5d38c9530aab31bc63208473117dbdf20d23c44d685e9732528f5a5ecd96c",
+  "data/examples/blog.json": "8d24d814f1274d91035849e862b52acb123971e1d035ba2ca3c01c95d1a837ad",
+  "data/examples/medical.json": "e28a4d9e59908b683041167b82b75a77fd3e9f2a0dd3f9024a142f384b274f3a",
+  "data/examples/shop.json": "089f441fa414a92b2158ca6b67d8d5cb2e37a66f1788ad6c1b93046c032d0482"
+}

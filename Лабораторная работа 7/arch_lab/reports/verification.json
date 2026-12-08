@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-08",
+  "unit_tests": 32,
+  "http_checks": 12,
+  "scenarios": 12,
+  "defects": 3,
+  "experiments": 4,
+  "report_pages": 17,
+  "theory_pages": 10,
+  "template": "Лабораторная работа 6 Писарев Горшков.docx",
+  "visual_review": "Проверены страницы Word-отчёта и теории; удалены пустая страница и подпись старого отчёта, проверены таблицы и заключительные страницы",
+  "ui_protocol": "reports/ui_checks.json",
+  "rules_version": "1.0",
+  "commits_created": false,
+  "push_performed": false,
+  "limitations": "Однопользовательская учебная модель; реальная инфраструктура не проверялась. Измерения опыта восстановления синтетические."
+}

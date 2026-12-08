@@ -1,0 +1,960 @@
+test01_required (tests.test_acceptance.Acceptance.test01_required) ... ok
+test02_duplicate (tests.test_acceptance.Acceptance.test02_duplicate) ... ok
+test03_reference (tests.test_acceptance.Acceptance.test03_reference) ... ok
+test04_port (tests.test_acceptance.Acceptance.test04_port) ... ok
+test05_boolean (tests.test_acceptance.Acceptance.test05_boolean) ... ok
+test06_json (tests.test_acceptance.Acceptance.test06_json) ... ok
+test07_branch (tests.test_acceptance.Acceptance.test07_branch) ... ok
+test08_hide (tests.test_acceptance.Acceptance.test08_hide) ... ok
+test09_recalc (tests.test_acceptance.Acceptance.test09_recalc) ... ok
+test10_unknown (tests.test_acceptance.Acceptance.test10_unknown) ... ok
+test11_task (tests.test_acceptance.Acceptance.test11_task) ... ok
+test12_resume (tests.test_acceptance.Acceptance.test12_resume) ... ok
+test13_rule (tests.test_acceptance.Acceptance.test13_rule) ... ok
+test14_reason (tests.test_acceptance.Acceptance.test14_reason) ... ok
+test15_idempotence (tests.test_acceptance.Acceptance.test15_idempotence) ... ok
+test16_manual (tests.test_acceptance.Acceptance.test16_manual) ... ok
+test17_links (tests.test_acceptance.Acceptance.test17_links) ... ok
+test18_admin (tests.test_acceptance.Acceptance.test18_admin) ... ok
+test19_default_deny (tests.test_acceptance.Acceptance.test19_default_deny) ... ok
+test20_objects (tests.test_acceptance.Acceptance.test20_objects) ... ok
+test21_unknown_deny (tests.test_acceptance.Acceptance.test21_unknown_deny) ... ok
+test22_legal (tests.test_acceptance.Acceptance.test22_legal) ... ok
+test23_export (tests.test_acceptance.Acceptance.test23_export) ... ok
+test24_immutable (tests.test_acceptance.Acceptance.test24_immutable) ... ok
+test25_inactive (tests.test_acceptance.Acceptance.test25_inactive) ... ok
+test26_alternatives (tests.test_acceptance.Acceptance.test26_alternatives) ... ok
+test27_recovery (tests.test_acceptance.Acceptance.test27_recovery) ... ok
+test28_recovery_measured (tests.test_acceptance.Acceptance.test28_recovery_measured) ... ok
+test29_delete (tests.test_acceptance.Acceptance.test29_delete) ... ok
+test30_card (tests.test_acceptance.Acceptance.test30_card) ... ok
+test31_saas (tests.test_acceptance.Acceptance.test31_saas) ... ok
+test32_unknown_object (tests.test_acceptance.Acceptance.test32_unknown_object) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.430s
+
+OK
+
+[
+  {
+    "test": "tests.test_acceptance.Acceptance.test01_required",
+    "input": "Нет id",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test02_duplicate",
+    "input": "Дубликат узла",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test03_reference",
+    "input": "Ссылка missing",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test04_port",
+    "input": "Порт 70000",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test05_boolean",
+    "input": "Строка false",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test06_json",
+    "input": "Повреждённый JSON",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test07_branch",
+    "input": "remote_admin → mfa",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test08_hide",
+    "input": "Ветка admin выключена",
+    "expected": false,
+    "actual": false
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test09_recalc",
+    "input": "Изменение uploads → worker",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test10_unknown",
+    "input": "Не знаю MFA",
+    "expected": null,
+    "actual": null
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test11_task",
+    "input": "Задача MFA",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test12_resume",
+    "input": "Опрос после JSON roundtrip",
+    "expected": {
+      "purpose": "Каталог, заказ и доставка",
+      "users": "Покупатели, оператор, администратор",
+      "hosting": "IaaS",
+      "public": true,
+      "data": "Заказы, адреса доставки и платёжные токены",
+      "database": true,
+      "remote_admin": true,
+      "admin_source": "Управляемое устройство администратора",
+      "mfa": true,
+      "admin_targets": "API и БД через bastion",
+      "contractor": true,
+      "revoke": "Временная роль, отзыв после заявки",
+      "tenant_owner": "Руководитель ИТ",
+      "uploads": false,
+      "sensitive": true,
+      "readers": "Покупатель — свой заказ; оператор — доставка",
+      "retention": "30 дней в учебном наборе; подтвердить перед внедрением",
+      "integration": true,
+      "secret_owner": "Владелец платёжной интеграции",
+      "tls": true,
+      "tls_end": "WAF; повторный TLS к API",
+      "updates": "Администратор IaaS и разработчик приложения",
+      "logging": true,
+      "log_readers": "Дежурный ИБ без секретов",
+      "backup": true,
+      "backup_delete": "Отдельная роль резервирования",
+      "rpo": 15,
+      "rto": 60,
+      "restored": null,
+      "own_auth": true,
+      "parameterized": true,
+      "ddos": true,
+      "inline_ips": false
+    },
+    "actual": {
+      "purpose": "Каталог, заказ и доставка",
+      "users": "Покупатели, оператор, администратор",
+      "hosting": "IaaS",
+      "public": true,
+      "data": "Заказы, адреса доставки и платёжные токены",
+      "database": true,
+      "remote_admin": true,
+      "admin_source": "Управляемое устройство администратора",
+      "mfa": true,
+      "admin_targets": "API и БД через bastion",
+      "contractor": true,
+      "revoke": "Временная роль, отзыв после заявки",
+      "tenant_owner": "Руководитель ИТ",
+      "uploads": false,
+      "sensitive": true,
+      "readers": "Покупатель — свой заказ; оператор — доставка",
+      "retention": "30 дней в учебном наборе; подтвердить перед внедрением",
+      "integration": true,
+      "secret_owner": "Владелец платёжной интеграции",
+      "tls": true,
+      "tls_end": "WAF; повторный TLS к API",
+      "updates": "Администратор IaaS и разработчик приложения",
+      "logging": true,
+      "log_readers": "Дежурный ИБ без секретов",
+      "backup": true,
+      "backup_delete": "Отдельная роль резервирования",
+      "rpo": 15,
+      "rto": 60,
+      "restored": null,
+      "own_auth": true,
+      "parameterized": true,
+      "ddos": true,
+      "inline_ips": false
+    }
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test13_rule",
+    "input": "Блог без БД",
+    "expected": false,
+    "actual": false
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test14_reason",
+    "input": "Причины решений",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test15_idempotence",
+    "input": "Повторная генерация",
+    "expected": "7898527205eaf2332889ea10812fcb207b00d6c4d58d1418fb728f10d441581b",
+    "actual": "7898527205eaf2332889ea10812fcb207b00d6c4d58d1418fb728f10d441581b"
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test16_manual",
+    "input": "Ручное размещение",
+    "expected": [
+      "waf",
+      "DMZ"
+    ],
+    "actual": [
+      "waf",
+      "DMZ"
+    ]
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test17_links",
+    "input": "Сохранение связей",
+    "expected": [
+      {
+        "id": "users-antiddos-network",
+        "src": "users",
+        "dst": "antiddos",
+        "initiator": "users",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Пользовательский HTTPS-запрос",
+        "data": "Заказы, адреса доставки и платёжные токены",
+        "tls": true,
+        "tls_end": "antiddos",
+        "layer": "network",
+        "rule": "Точное разрешение users → antiddos",
+        "identity": "users",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "antiddos-router-network",
+        "src": "antiddos",
+        "dst": "router",
+        "initiator": "antiddos",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Пользовательский HTTPS-запрос",
+        "data": "Заказы, адреса доставки и платёжные токены",
+        "tls": true,
+        "tls_end": "router",
+        "layer": "network",
+        "rule": "Точное разрешение antiddos → router",
+        "identity": "antiddos",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "router-firewall-network",
+        "src": "router",
+        "dst": "firewall",
+        "initiator": "router",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Пользовательский HTTPS-запрос",
+        "data": "Заказы, адреса доставки и платёжные токены",
+        "tls": true,
+        "tls_end": "firewall",
+        "layer": "network",
+        "rule": "Точное разрешение router → firewall",
+        "identity": "router",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "firewall-proxy-network",
+        "src": "firewall",
+        "dst": "proxy",
+        "initiator": "firewall",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Пользовательский HTTPS-запрос",
+        "data": "Заказы, адреса доставки и платёжные токены",
+        "tls": true,
+        "tls_end": "proxy",
+        "layer": "network",
+        "rule": "Точное разрешение firewall → proxy",
+        "identity": "firewall",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "proxy-waf-network",
+        "src": "proxy",
+        "dst": "waf",
+        "initiator": "proxy",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Пользовательский HTTPS-запрос",
+        "data": "Заказы, адреса доставки и платёжные токены",
+        "tls": true,
+        "tls_end": "waf",
+        "layer": "network",
+        "rule": "Точное разрешение proxy → waf",
+        "identity": "proxy",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "waf-api-network",
+        "src": "waf",
+        "dst": "api",
+        "initiator": "waf",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Пользовательский HTTPS-запрос",
+        "data": "Заказы, адреса доставки и платёжные токены",
+        "tls": true,
+        "tls_end": "api",
+        "layer": "network",
+        "rule": "Точное разрешение waf → api",
+        "identity": "waf",
+        "authorization": "scope=own",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "api-database-network",
+        "src": "api",
+        "dst": "database",
+        "initiator": "api",
+        "transport": "TCP",
+        "destination_port": 5432,
+        "purpose": "Операции с заказами",
+        "data": "Заказы, адреса доставки и платёжные токены",
+        "tls": true,
+        "tls_end": "database",
+        "layer": "network",
+        "rule": "Точное разрешение api → database",
+        "identity": "api",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "users-vpn-admin",
+        "src": "users",
+        "dst": "vpn",
+        "initiator": "users",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Аутентификация удалённого администратора",
+        "data": "Запрос",
+        "tls": true,
+        "tls_end": "vpn",
+        "layer": "admin",
+        "rule": "Точное разрешение users → vpn",
+        "identity": "users",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "vpn-bastion-admin",
+        "src": "vpn",
+        "dst": "bastion",
+        "initiator": "vpn",
+        "transport": "TCP",
+        "destination_port": 22,
+        "purpose": "Ограниченный путь управления",
+        "data": "Запрос",
+        "tls": true,
+        "tls_end": "bastion",
+        "layer": "admin",
+        "rule": "Точное разрешение vpn → bastion",
+        "identity": "vpn",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "bastion-api-admin",
+        "src": "bastion",
+        "dst": "api",
+        "initiator": "bastion",
+        "transport": "TCP",
+        "destination_port": 22,
+        "purpose": "Обслуживание приложения",
+        "data": "Запрос",
+        "tls": true,
+        "tls_end": "api",
+        "layer": "admin",
+        "rule": "Точное разрешение bastion → api",
+        "identity": "bastion",
+        "authorization": "scope=own",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "bastion-database-admin",
+        "src": "bastion",
+        "dst": "database",
+        "initiator": "bastion",
+        "transport": "TCP",
+        "destination_port": 22,
+        "purpose": "Обслуживание БД",
+        "data": "Запрос",
+        "tls": true,
+        "tls_end": "database",
+        "layer": "admin",
+        "rule": "Точное разрешение bastion → database",
+        "identity": "bastion",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "api-secrets-data",
+        "src": "api",
+        "dst": "secrets",
+        "initiator": "api",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Получение секрета",
+        "data": "Ключ интеграции",
+        "tls": true,
+        "tls_end": "secrets",
+        "layer": "data",
+        "rule": "Точное разрешение api → secrets",
+        "identity": "api",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "api-backup-backup",
+        "src": "api",
+        "dst": "backup",
+        "initiator": "api",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Запись независимой копии",
+        "data": "Снимок",
+        "tls": true,
+        "tls_end": "backup",
+        "layer": "backup",
+        "rule": "Точное разрешение api → backup",
+        "identity": "api",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "api-siem-logs",
+        "src": "api",
+        "dst": "siem",
+        "initiator": "api",
+        "transport": "TCP",
+        "destination_port": 6514,
+        "purpose": "События операций",
+        "data": "Обезличенные события",
+        "tls": true,
+        "tls_end": "siem",
+        "layer": "logs",
+        "rule": "Точное разрешение api → siem",
+        "identity": "api",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "bastion-siem-logs",
+        "src": "bastion",
+        "dst": "siem",
+        "initiator": "bastion",
+        "transport": "TCP",
+        "destination_port": 6514,
+        "purpose": "Аудит администрирования",
+        "data": "События сессии",
+        "tls": true,
+        "tls_end": "siem",
+        "layer": "logs",
+        "rule": "Точное разрешение bastion → siem",
+        "identity": "bastion",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "firewall-ids-logs",
+        "src": "firewall",
+        "dst": "ids",
+        "initiator": "firewall",
+        "transport": "TCP",
+        "destination_port": 6514,
+        "purpose": "Копия событий: наблюдение, не inline",
+        "data": "Метаданные",
+        "tls": true,
+        "tls_end": "ids",
+        "layer": "logs",
+        "rule": "Точное разрешение firewall → ids",
+        "identity": "firewall",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "ids-siem-logs",
+        "src": "ids",
+        "dst": "siem",
+        "initiator": "ids",
+        "transport": "TCP",
+        "destination_port": 6514,
+        "purpose": "Оповещения сенсора",
+        "data": "Alert",
+        "tls": true,
+        "tls_end": "siem",
+        "layer": "logs",
+        "rule": "Точное разрешение ids → siem",
+        "identity": "ids",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      }
+    ],
+    "actual": [
+      {
+        "id": "users-antiddos-network",
+        "src": "users",
+        "dst": "antiddos",
+        "initiator": "users",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Пользовательский HTTPS-запрос",
+        "data": "Заказы, адреса доставки и платёжные токены",
+        "tls": true,
+        "tls_end": "antiddos",
+        "layer": "network",
+        "rule": "Точное разрешение users → antiddos",
+        "identity": "users",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "antiddos-router-network",
+        "src": "antiddos",
+        "dst": "router",
+        "initiator": "antiddos",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Пользовательский HTTPS-запрос",
+        "data": "Заказы, адреса доставки и платёжные токены",
+        "tls": true,
+        "tls_end": "router",
+        "layer": "network",
+        "rule": "Точное разрешение antiddos → router",
+        "identity": "antiddos",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "router-firewall-network",
+        "src": "router",
+        "dst": "firewall",
+        "initiator": "router",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Пользовательский HTTPS-запрос",
+        "data": "Заказы, адреса доставки и платёжные токены",
+        "tls": true,
+        "tls_end": "firewall",
+        "layer": "network",
+        "rule": "Точное разрешение router → firewall",
+        "identity": "router",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "firewall-proxy-network",
+        "src": "firewall",
+        "dst": "proxy",
+        "initiator": "firewall",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Пользовательский HTTPS-запрос",
+        "data": "Заказы, адреса доставки и платёжные токены",
+        "tls": true,
+        "tls_end": "proxy",
+        "layer": "network",
+        "rule": "Точное разрешение firewall → proxy",
+        "identity": "firewall",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "proxy-waf-network",
+        "src": "proxy",
+        "dst": "waf",
+        "initiator": "proxy",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Пользовательский HTTPS-запрос",
+        "data": "Заказы, адреса доставки и платёжные токены",
+        "tls": true,
+        "tls_end": "waf",
+        "layer": "network",
+        "rule": "Точное разрешение proxy → waf",
+        "identity": "proxy",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "waf-api-network",
+        "src": "waf",
+        "dst": "api",
+        "initiator": "waf",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Пользовательский HTTPS-запрос",
+        "data": "Заказы, адреса доставки и платёжные токены",
+        "tls": true,
+        "tls_end": "api",
+        "layer": "network",
+        "rule": "Точное разрешение waf → api",
+        "identity": "waf",
+        "authorization": "scope=own",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "api-database-network",
+        "src": "api",
+        "dst": "database",
+        "initiator": "api",
+        "transport": "TCP",
+        "destination_port": 5432,
+        "purpose": "Операции с заказами",
+        "data": "Заказы, адреса доставки и платёжные токены",
+        "tls": true,
+        "tls_end": "database",
+        "layer": "network",
+        "rule": "Точное разрешение api → database",
+        "identity": "api",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "users-vpn-admin",
+        "src": "users",
+        "dst": "vpn",
+        "initiator": "users",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Аутентификация удалённого администратора",
+        "data": "Запрос",
+        "tls": true,
+        "tls_end": "vpn",
+        "layer": "admin",
+        "rule": "Точное разрешение users → vpn",
+        "identity": "users",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "vpn-bastion-admin",
+        "src": "vpn",
+        "dst": "bastion",
+        "initiator": "vpn",
+        "transport": "TCP",
+        "destination_port": 22,
+        "purpose": "Ограниченный путь управления",
+        "data": "Запрос",
+        "tls": true,
+        "tls_end": "bastion",
+        "layer": "admin",
+        "rule": "Точное разрешение vpn → bastion",
+        "identity": "vpn",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "bastion-api-admin",
+        "src": "bastion",
+        "dst": "api",
+        "initiator": "bastion",
+        "transport": "TCP",
+        "destination_port": 22,
+        "purpose": "Обслуживание приложения",
+        "data": "Запрос",
+        "tls": true,
+        "tls_end": "api",
+        "layer": "admin",
+        "rule": "Точное разрешение bastion → api",
+        "identity": "bastion",
+        "authorization": "scope=own",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "bastion-database-admin",
+        "src": "bastion",
+        "dst": "database",
+        "initiator": "bastion",
+        "transport": "TCP",
+        "destination_port": 22,
+        "purpose": "Обслуживание БД",
+        "data": "Запрос",
+        "tls": true,
+        "tls_end": "database",
+        "layer": "admin",
+        "rule": "Точное разрешение bastion → database",
+        "identity": "bastion",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "api-secrets-data",
+        "src": "api",
+        "dst": "secrets",
+        "initiator": "api",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Получение секрета",
+        "data": "Ключ интеграции",
+        "tls": true,
+        "tls_end": "secrets",
+        "layer": "data",
+        "rule": "Точное разрешение api → secrets",
+        "identity": "api",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "api-backup-backup",
+        "src": "api",
+        "dst": "backup",
+        "initiator": "api",
+        "transport": "TCP",
+        "destination_port": 443,
+        "purpose": "Запись независимой копии",
+        "data": "Снимок",
+        "tls": true,
+        "tls_end": "backup",
+        "layer": "backup",
+        "rule": "Точное разрешение api → backup",
+        "identity": "api",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "api-siem-logs",
+        "src": "api",
+        "dst": "siem",
+        "initiator": "api",
+        "transport": "TCP",
+        "destination_port": 6514,
+        "purpose": "События операций",
+        "data": "Обезличенные события",
+        "tls": true,
+        "tls_end": "siem",
+        "layer": "logs",
+        "rule": "Точное разрешение api → siem",
+        "identity": "api",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "bastion-siem-logs",
+        "src": "bastion",
+        "dst": "siem",
+        "initiator": "bastion",
+        "transport": "TCP",
+        "destination_port": 6514,
+        "purpose": "Аудит администрирования",
+        "data": "События сессии",
+        "tls": true,
+        "tls_end": "siem",
+        "layer": "logs",
+        "rule": "Точное разрешение bastion → siem",
+        "identity": "bastion",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "firewall-ids-logs",
+        "src": "firewall",
+        "dst": "ids",
+        "initiator": "firewall",
+        "transport": "TCP",
+        "destination_port": 6514,
+        "purpose": "Копия событий: наблюдение, не inline",
+        "data": "Метаданные",
+        "tls": true,
+        "tls_end": "ids",
+        "layer": "logs",
+        "rule": "Точное разрешение firewall → ids",
+        "identity": "firewall",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      },
+      {
+        "id": "ids-siem-logs",
+        "src": "ids",
+        "dst": "siem",
+        "initiator": "ids",
+        "transport": "TCP",
+        "destination_port": 6514,
+        "purpose": "Оповещения сенсора",
+        "data": "Alert",
+        "tls": true,
+        "tls_end": "siem",
+        "layer": "logs",
+        "rule": "Точное разрешение ids → siem",
+        "identity": "ids",
+        "authorization": "service role",
+        "logged": true,
+        "compromise": "Захват источника сохраняет только разрешённую связь"
+      }
+    ]
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test18_admin",
+    "input": "Публичная админка",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test19_default_deny",
+    "input": "Неописанная Internet → БД",
+    "expected": false,
+    "actual": false
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test20_objects",
+    "input": "Свой / чужой объект",
+    "expected": [
+      true,
+      false
+    ],
+    "actual": [
+      true,
+      false
+    ]
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test21_unknown_deny",
+    "input": "null и явный отказ",
+    "expected": "blocked",
+    "actual": "blocked"
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test22_legal",
+    "input": "Законный API → БД",
+    "expected": true,
+    "actual": true
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test23_export",
+    "input": "JSON roundtrip",
+    "expected": "7898527205eaf2332889ea10812fcb207b00d6c4d58d1418fb728f10d441581b",
+    "actual": "7898527205eaf2332889ea10812fcb207b00d6c4d58d1418fb728f10d441581b"
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test24_immutable",
+    "input": "Вход неизменен",
+    "expected": "501bf225e94933e2bc1efb88829faf8668c7ded5c48a896e9f47515176661155",
+    "actual": "501bf225e94933e2bc1efb88829faf8668c7ded5c48a896e9f47515176661155"
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test25_inactive",
+    "input": "MFA не используется из старой ветки",
+    "expected": [
+      false,
+      true
+    ],
+    "actual": [
+      false,
+      true
+    ]
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test26_alternatives",
+    "input": "Альтернативы",
+    "expected": [
+      "reachable",
+      "unknown",
+      "blocked"
+    ],
+    "actual": [
+      "reachable",
+      "unknown",
+      "blocked"
+    ]
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test27_recovery",
+    "input": "Нет измерений",
+    "expected": "unknown",
+    "actual": "unknown"
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test28_recovery_measured",
+    "input": "RPO 10, полный простой 45",
+    "expected": [
+      10,
+      45,
+      "reachable"
+    ],
+    "actual": [
+      10.0,
+      45.0,
+      "reachable"
+    ]
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test29_delete",
+    "input": "Удаление связанных стрелок",
+    "expected": false,
+    "actual": false
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test30_card",
+    "input": "Автономные id и версия",
+    "expected": [
+      true,
+      true
+    ],
+    "actual": [
+      true,
+      true
+    ]
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test31_saas",
+    "input": "SaaS не содержит управляемую клиентом БД",
+    "expected": false,
+    "actual": false
+  },
+  {
+    "test": "tests.test_acceptance.Acceptance.test32_unknown_object",
+    "input": "Unknown не открывает чужой объект",
+    "expected": [
+      null,
+      false
+    ],
+    "actual": [
+      null,
+      false
+    ]
+  }
+]
